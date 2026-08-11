@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useRef, useState, type RefObject } from "react";
+
+type TikTokEmbedProps = {
+  videoId: string;
+  title: string;
+};
+
+export function TikTokPlayer({
+  videoId,
+  title,
+  onError,
+  playerRef
+}: TikTokEmbedProps & { onError?: () => void; playerRef?: RefObject<HTMLIFrameElement | null> }) {
+  const playerUrl = new URL(`https://www.tiktok.com/player/v1/${encodeURIComponent(videoId)}`);
+  playerUrl.searchParams.set("autoplay", "1");
+  playerUrl.searchParams.set("muted", "1");
+  playerUrl.searchParams.set("controls", "1");
+  playerUrl.searchParams.set("description", "1");
+
+  return (
+    <iframe
+      ref={playerRef}
+      className="tiktok-player"
+      src={playerUrl.toString()}
+      title={`TikTok video: ${title}`}
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+      allowFullScreen
+      loading="eager"
+      referrerPolicy="strict-origin-when-cross-origin"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"
+      onError={onError}
+    />
+  );
+}
+
+export function TikTokEmbed(props: TikTokEmbedProps) {
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const playerRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    function receivePlayerMessage(event: MessageEvent) {
+      if (event.origin !== "https://www.tiktok.com" || event.source !== playerRef.current?.contentWindow) return;
+      if (event.data?.["x-tiktok-player"] === true && event.data.type === "onPlayerReady") {
+        setPlayerReady(true);
+      }
+    }
+
+    window.addEventListener("message", receivePlayerMessage);
+    return () => window.removeEventListener("message", receivePlayerMessage);
+  }, []);
+
+  function enableSound() {
+    const playerWindow = playerRef.current?.contentWindow;
+    if (!playerWindow) return;
+
+    playerWindow.postMessage({ type: "unMute", "x-tiktok-player": true }, "https://www.tiktok.com");
+    playerWindow.postMessage({ type: "play", "x-tiktok-player": true }, "https://www.tiktok.com");
+    setSoundEnabled(true);
+  }
+
+  if (loadFailed) {
+    return <p className="embed-fallback" role="status">TikTok’s player could not be loaded. Use the source link below instead.</p>;
+  }
+
+  return (
+    <div className="tiktok-embed-shell">
+      <TikTokPlayer {...props} playerRef={playerRef} onError={() => setLoadFailed(true)} />
+      <button
+        className="tiktok-sound-control"
+        type="button"
+        onClick={enableSound}
+        disabled={!playerReady || soundEnabled}
+      >
+        {soundEnabled ? "Sound enabled" : playerReady ? "Enable sound" : "Loading video…"}
+      </button>
+    </div>
+  );
+}
