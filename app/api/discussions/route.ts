@@ -42,6 +42,7 @@ export async function POST(request: NextRequest) {
       { status: result.created ? 201 : 200, headers: { "x-request-id": requestId } }
     );
   } catch (error) {
+    console.error(`[${requestId}] POST /api/discussions failed`);
     return routeErrorResponse(error, requestId);
   }
 }
