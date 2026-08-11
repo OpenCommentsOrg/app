@@ -5,16 +5,20 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 type TikTokEmbedProps = {
   videoId: string;
   title: string;
+  active?: boolean;
+  priority?: boolean;
 };
 
 export function TikTokPlayer({
   videoId,
   title,
+  active = true,
+  priority = true,
   onError,
   playerRef
 }: TikTokEmbedProps & { onError?: () => void; playerRef?: RefObject<HTMLIFrameElement | null> }) {
   const playerUrl = new URL(`https://www.tiktok.com/player/v1/${encodeURIComponent(videoId)}`);
-  playerUrl.searchParams.set("autoplay", "1");
+  playerUrl.searchParams.set("autoplay", active ? "1" : "0");
   playerUrl.searchParams.set("muted", "0");
   playerUrl.searchParams.set("controls", "1");
   playerUrl.searchParams.set("description", "1");
@@ -27,7 +31,7 @@ export function TikTokPlayer({
       title={`TikTok video: ${title}`}
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
       allowFullScreen
-      loading="eager"
+      loading={priority ? "eager" : "lazy"}
       referrerPolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"
       onError={onError}
@@ -40,6 +44,7 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
   const [playerReady, setPlayerReady] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const playerRef = useRef<HTMLIFrameElement>(null);
+  const active = props.active ?? true;
 
   useEffect(() => {
     function receivePlayerMessage(event: MessageEvent) {
@@ -48,14 +53,6 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
 
       if (event.data.type === "onPlayerReady") {
         setPlayerReady(true);
-        playerRef.current?.contentWindow?.postMessage(
-          { type: "unMute", "x-tiktok-player": true },
-          "https://www.tiktok.com"
-        );
-        playerRef.current?.contentWindow?.postMessage(
-          { type: "play", "x-tiktok-player": true },
-          "https://www.tiktok.com"
-        );
       }
 
       if (event.data.type === "onMute") {
@@ -66,6 +63,18 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
     window.addEventListener("message", receivePlayerMessage);
     return () => window.removeEventListener("message", receivePlayerMessage);
   }, []);
+
+  useEffect(() => {
+    const playerWindow = playerRef.current?.contentWindow;
+    if (!playerReady || !playerWindow) return;
+
+    if (active) {
+      playerWindow.postMessage({ type: "unMute", "x-tiktok-player": true }, "https://www.tiktok.com");
+      playerWindow.postMessage({ type: "play", "x-tiktok-player": true }, "https://www.tiktok.com");
+    } else {
+      playerWindow.postMessage({ type: "pause", "x-tiktok-player": true }, "https://www.tiktok.com");
+    }
+  }, [active, playerReady]);
 
   function enableSound() {
     const playerWindow = playerRef.current?.contentWindow;
@@ -83,7 +92,7 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
   return (
     <div className="tiktok-embed-shell">
       <TikTokPlayer {...props} playerRef={playerRef} onError={() => setLoadFailed(true)} />
-      {playerReady && !soundEnabled ? (
+      {active && playerReady && !soundEnabled ? (
         <button className="tiktok-sound-control" type="button" onClick={enableSound}>
           Enable sound
         </button>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { FeedFilters } from "@/components/feed/feed-filters";
 import { FeedStream } from "@/components/feed/feed-stream";
+import { InteractiveGrid } from "@/components/interactive-grid";
 import { SiteNav } from "@/components/site-nav";
 import { listFeed } from "@/lib/feed/repository";
 import { parseFeedSort } from "@/lib/feed/types";
@@ -30,6 +31,7 @@ export default async function FeedPage({ searchParams }: Props) {
 
   return (
     <main id="main-content" className="feed-shell">
+      <InteractiveGrid />
       <header className="masthead feed-masthead">
         <Link className="wordmark" href="/" aria-label="Independent Comments home">
           <BrandMark className="wordmark-mark" />
@@ -39,8 +41,8 @@ export default async function FeedPage({ searchParams }: Props) {
       </header>
       <section className="feed-hero" aria-labelledby="feed-title">
         <p className="eyebrow">Public conversations · updated by people</p>
-        <h1 id="feed-title">The feed without<br /><span>the algorithm.</span></h1>
-        <p>Recent voices decide what rises. No autoplay, no tracking pixels, no account required.</p>
+        <h1 id="feed-title">The feed without<span> {" "}the algorithm.</span></h1>
+        <p>Recent voices decide what rises. One video plays at a time as you scroll. No account required.</p>
       </section>
       <div className="feed-content">
         <FeedFilters active={sort} location="feed" />

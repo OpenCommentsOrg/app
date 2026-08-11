@@ -7,6 +7,7 @@ export type DiscussionFeedItem = {
   sourcePlatform: SourcePlatform;
   externalMediaId: string;
   mediaKind: MediaKind;
+  sourceTitle: string | null;
   visibleCommentCount: number;
   lastActivityAt: string;
   trendingScore: number;
@@ -15,7 +16,7 @@ export type DiscussionFeedItem = {
     name: string | null;
     body: string;
     createdAt: string;
-  };
+  } | null;
 };
 
 export type FeedPage = { items: DiscussionFeedItem[]; nextCursor: string | null };

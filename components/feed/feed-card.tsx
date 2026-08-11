@@ -3,7 +3,8 @@
 import type { Route } from "next";
 import Link from "next/link";
 import type { DiscussionFeedItem } from "@/lib/feed/types";
-import { usePretextHeight } from "@/components/use-pretext-height";
+import { truncateSourceTitle } from "@/lib/sources/title";
+import { FeedMedia } from "./feed-media";
 
 function relativeTime(value: string): string {
   const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
@@ -13,30 +14,73 @@ function relativeTime(value: string): string {
   return `${Math.floor(seconds / 86400)}d ago`;
 }
 
-export function FeedCard({ item, index }: { item: DiscussionFeedItem; index: number }) {
-  const excerptRef = usePretextHeight(item.latestComment.body, 3);
+export function FeedCard({ item, index, total }: { item: DiscussionFeedItem; index: number; total: number }) {
   const platform = item.sourcePlatform === "tiktok" ? "TikTok" : "Instagram";
-  const media = item.mediaKind === "reel" ? "Reel" : item.mediaKind;
+  const media = item.mediaKind === "reel" ? "Reel" : item.mediaKind === "post" ? "Post" : "Video";
+  const sourceTitle = item.sourceTitle?.trim() || `${platform} ${media}`;
+  const displayTitle = truncateSourceTitle(sourceTitle, 34);
   const href = `/d/${item.sourcePlatform}/${item.externalMediaId}` as Route;
 
   return (
-    <article className="feed-card">
+    <article className="feed-card" id={`feed-item-${index + 1}`}>
       <div className="feed-card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
       <div className="feed-card-body">
         <div className="feed-card-kicker">
           <span>{platform} · {media}</span>
           <span>Active {relativeTime(item.lastActivityAt)}</span>
         </div>
-        <p ref={excerptRef as React.RefObject<HTMLParagraphElement>} className="feed-excerpt">
-          “{item.latestComment.body}”
-        </p>
-        <div className="feed-card-meta">
-          <span><strong>{item.latestComment.name ?? "Anonymous"}</strong> · {relativeTime(item.latestComment.createdAt)}</span>
-          <span>{item.visibleCommentCount} {item.visibleCommentCount === 1 ? "comment" : "comments"}</span>
+        <div className="feed-card-content">
+          <nav className="feed-card-pagination" aria-label={`Video ${index + 1} of ${total}`}>
+            <button
+              type="button"
+              aria-label="Previous video"
+              disabled={index === 0}
+              onClick={() => document.getElementById(`feed-item-${index}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            >
+              <span aria-hidden="true">↑</span>
+            </button>
+            <span>{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+            <button
+              type="button"
+              aria-label="Next video"
+              disabled={index === total - 1}
+              onClick={() => document.getElementById(`feed-item-${index + 2}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            >
+              <span aria-hidden="true">↓</span>
+            </button>
+          </nav>
+          <div className="feed-card-media">
+            <FeedMedia
+              platform={item.sourcePlatform}
+              mediaId={item.externalMediaId}
+              mediaKind={item.mediaKind}
+              title={sourceTitle}
+              priority={index === 0}
+            />
+          </div>
+          <div className="feed-card-details">
+            <p className="feed-card-type">Now playing</p>
+            <h3 title={sourceTitle}>{displayTitle}</h3>
+            <p className="feed-card-summary">
+              {item.visibleCommentCount} {item.visibleCommentCount === 1 ? "comment" : "comments"} in the independent discussion.
+            </p>
+            {item.latestComment ? (
+              <div className="feed-latest-comment">
+                <p>Latest comment</p>
+                <blockquote>“{item.latestComment.body}”</blockquote>
+                <small>{item.latestComment.name ?? "Anonymous"} · {relativeTime(item.latestComment.createdAt)}</small>
+              </div>
+            ) : (
+              <div className="feed-latest-comment feed-first-comment">
+                <p>Discussion saved</p>
+                <blockquote>No comments yet. Start the conversation.</blockquote>
+              </div>
+            )}
+            <Link className="feed-card-link" href={href}>
+              Watch &amp; join the discussion <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
-        <Link className="feed-card-link" href={href}>
-          Join the discussion <span aria-hidden="true">→</span>
-        </Link>
       </div>
     </article>
   );

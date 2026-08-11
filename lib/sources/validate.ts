@@ -1,7 +1,9 @@
 import { DomainError } from "@/lib/domain/errors";
-import { parseSourceUrl } from "@/lib/sources/parse";
+import { isTikTokShortUrl, parseSourceUrl } from "@/lib/sources/parse";
 
 export function getSourceUrlValidationMessage(input: string): string | null {
+  if (isTikTokShortUrl(input)) return null;
+
   try {
     parseSourceUrl(input);
     return null;

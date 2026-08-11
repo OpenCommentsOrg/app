@@ -5,6 +5,8 @@ const serverEnvironmentSchema = z.object({
   APP_URL: z.string().url().refine((value) => value.startsWith("http://") || value.startsWith("https://")),
   PRODUCT_NAME: z.string().trim().min(1).max(100).default("Independent Comments"),
   PUBLIC_WRITES_ENABLED: z.enum(["true", "false"]).default("false"),
+  SHORT_LINKS_ENABLED: z.enum(["true", "false"]).optional(),
+  NODE_ENV: z.enum(["development", "test", "production"]).optional(),
   ABUSE_HMAC_SECRET: z.string().min(32).optional(),
   ABUSE_HMAC_SECRET_CURRENT: z.string().min(32).optional(),
   ABUSE_HMAC_SECRET_PREVIOUS: z.string().min(32).optional(),
@@ -16,6 +18,7 @@ const serverEnvironmentSchema = z.object({
 
 export type ServerEnvironment = z.infer<typeof serverEnvironmentSchema> & {
   publicWritesEnabled: boolean;
+  shortLinksEnabled: boolean;
   abuseHmacSecrets: readonly [string, ...string[]];
 };
 
@@ -33,6 +36,9 @@ export function parseServerEnvironment(
   return {
     ...parsed.data,
     publicWritesEnabled: parsed.data.PUBLIC_WRITES_ENABLED === "true",
+    shortLinksEnabled: parsed.data.SHORT_LINKS_ENABLED
+      ? parsed.data.SHORT_LINKS_ENABLED === "true"
+      : parsed.data.NODE_ENV !== "production",
     abuseHmacSecrets: [
       parsed.data.ABUSE_HMAC_SECRET_CURRENT ?? parsed.data.ABUSE_HMAC_SECRET!,
       ...(parsed.data.ABUSE_HMAC_SECRET_PREVIOUS ? [parsed.data.ABUSE_HMAC_SECRET_PREVIOUS] : [])

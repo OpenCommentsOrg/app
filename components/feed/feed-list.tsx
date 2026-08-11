@@ -11,5 +11,5 @@ export function FeedList({ items, startIndex = 0 }: { items: DiscussionFeedItem[
       </div>
     );
   }
-  return <div className="feed-list">{items.map((item, index) => <FeedCard key={item.id} item={item} index={startIndex + index} />)}</div>;
+  return <div className="feed-list">{items.map((item, index) => <FeedCard key={item.id} item={item} index={startIndex + index} total={startIndex + items.length} />)}</div>;
 }

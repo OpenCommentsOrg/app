@@ -25,6 +25,8 @@ For hosted Supabase, set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERV
 
 Run `npm run dev:doctor` when setup fails. Public writes default to disabled; use `PUBLIC_WRITES_ENABLED=true` only in local development until the trusted-IP abuse-control slice is complete.
 
+TikTok mobile short links are enabled by default in local development and disabled by default in production. Set `SHORT_LINKS_ENABLED=true` in production only after verifying pinned outbound HTTPS connections in that deployment runtime. Setting it to `false` always fails closed without affecting direct TikTok or Instagram URLs.
+
 ## Verification
 
 ```bash

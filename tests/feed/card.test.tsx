@@ -8,6 +8,7 @@ const item: DiscussionFeedItem = {
   sourcePlatform: "instagram",
   externalMediaId: "AbC_123",
   mediaKind: "reel",
+  sourceTitle: "The actual source title that continues for far too long in the feed",
   visibleCommentCount: 12,
   lastActivityAt: "2026-08-11T12:00:00.000Z",
   trendingScore: 31,
@@ -20,12 +21,43 @@ const item: DiscussionFeedItem = {
 };
 
 describe("FeedCard", () => {
-  it("renders escaped conversation data and only a canonical discussion link", () => {
-    const html = renderToStaticMarkup(<FeedCard item={item} index={0} />);
-    expect(html).toContain("Look &lt;script&gt;alert(&#x27;no&#x27;)&lt;/script&gt;");
+  it("renders the source media as the feed item instead of the latest comment", () => {
+    const html = renderToStaticMarkup(<FeedCard item={item} index={0} total={3} />);
+
+    expect(html).toContain("instagram.com/reel/AbC_123/embed/captioned/?autoplay=1");
+    expect(html).toContain("instagram-player instagram-player-reel");
+    expect(html).toContain('loading="eager"');
     expect(html).toContain('href="/d/instagram/AbC_123"');
     expect(html).toContain("12 comments");
-    expect(html).not.toContain("<img");
-    expect(html).not.toContain("instagram.com");
+    expect(html).toContain("The actual source title that...");
+    expect(html).not.toContain(">Instagram Reel</h3>");
+    expect(html).toContain("Latest comment");
+    expect(html).toContain("Look &lt;script&gt;");
+    expect(html).toContain("A &amp; B");
+    expect(html.indexOf("instagram-player")).toBeLessThan(html.indexOf("Latest comment"));
+    expect(html).toContain('aria-label="Previous video" disabled=""');
+    expect(html).toContain('aria-label="Next video"');
+    expect(html.indexOf("feed-card-pagination")).toBeLessThan(html.indexOf("feed-card-media"));
+  });
+
+  it("does not mount videos below the first feed item until they scroll into view", () => {
+    const html = renderToStaticMarkup(<FeedCard item={{ ...item, sourcePlatform: "tiktok", mediaKind: "video" }} index={1} total={3} />);
+
+    expect(html).not.toContain("www.tiktok.com/player/v1/AbC_123");
+    expect(html).not.toContain("tiktok-player");
+    expect(html).toContain("feed-media-placeholder-video");
+    expect(html).toContain('data-autoplay-on-scroll="true"');
+    expect(html).toContain("02 / 03");
+  });
+
+  it("renders a saved video before it has any comments", () => {
+    const html = renderToStaticMarkup(
+      <FeedCard item={{ ...item, visibleCommentCount: 0, latestComment: null }} index={0} total={1} />
+    );
+
+    expect(html).toContain("Discussion saved");
+    expect(html).toContain("No comments yet. Start the conversation.");
+    expect(html).toContain("0 comments");
+    expect(html).not.toContain("Latest comment");
   });
 });

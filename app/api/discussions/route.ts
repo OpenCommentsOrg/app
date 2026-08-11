@@ -8,7 +8,7 @@ import { createOrGetDiscussion } from "@/lib/discussions/repository";
 import { DomainError } from "@/lib/domain/errors";
 import { routeErrorResponse } from "@/lib/http/route-error";
 import { assertJsonWriteRequest } from "@/lib/http/write-request";
-import { parseSourceUrl } from "@/lib/sources/parse";
+import { resolveSourceUrl } from "@/lib/sources/resolve";
 
 export const runtime = "nodejs";
 
@@ -33,7 +33,9 @@ export async function POST(request: NextRequest) {
     const parsed = requestSchema.safeParse(body);
     if (!parsed.success) throw new DomainError("INVALID_JSON", 400);
 
-    const source = parseSourceUrl(parsed.data.url);
+    const source = await resolveSourceUrl(parsed.data.url, {
+      shortLinksEnabled: environment.shortLinksEnabled
+    });
     const result = await createOrGetDiscussion(source);
     const discussionUrl = `/d/${result.discussion.sourcePlatform}/${result.discussion.externalMediaId}`;
 

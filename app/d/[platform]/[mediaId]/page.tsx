@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { findDiscussion } from "@/lib/discussions/repository";
 import { getSourceMetadata } from "@/lib/sources/metadata";
 import type { SourcePlatform } from "@/lib/sources/types";
+import { truncateSourceTitle } from "@/lib/sources/title";
 import { BrandMark } from "@/components/brand-mark";
 import { CommentsSection } from "@/components/comments/comments-section";
 import { SiteNav } from "@/components/site-nav";
 import { InstagramEmbed } from "@/components/instagram-embed";
+import { InteractiveGrid } from "@/components/interactive-grid";
 import { TikTokEmbed } from "@/components/tiktok-embed";
 import { listVisibleComments } from "@/lib/comments/repository";
 
@@ -71,6 +73,7 @@ export default async function DiscussionPage({ params }: PageProps) {
     listVisibleComments(discussion.id, { limit: 50 })
   ]);
   const sourceTitle = source.title ?? `${platformLabel} ${discussion.mediaKind}`;
+  const displaySourceTitle = truncateSourceTitle(sourceTitle, 64);
   const canonicalUrl = new URL(
     `/d/${platform}/${mediaId}`,
     process.env.APP_URL ?? "http://localhost:3000"
@@ -92,6 +95,7 @@ export default async function DiscussionPage({ params }: PageProps) {
 
   return (
     <main id="main-content" className="discussion-shell">
+      <InteractiveGrid />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <header className="discussion-header">
         <Link className="wordmark discussion-wordmark" href="/">
@@ -102,16 +106,9 @@ export default async function DiscussionPage({ params }: PageProps) {
       </header>
 
       <div className="discussion-grid">
-        <CommentsSection
-          discussionId={discussion.id}
-          platform={discussion.sourcePlatform}
-          mediaId={discussion.externalMediaId}
-          initialPage={comments}
-        />
-
         <aside className="source-card" aria-labelledby="source-title">
           <p className="source-label">Source · {platformLabel}</p>
-          <h2 id="source-title">{sourceTitle}</h2>
+          <h2 id="source-title" title={sourceTitle}>{displaySourceTitle}</h2>
           {source.authorName ? <p className="source-author">Posted by {source.authorName}</p> : null}
           {discussion.sourcePlatform === "tiktok" ? (
             <TikTokEmbed
@@ -130,6 +127,13 @@ export default async function DiscussionPage({ params }: PageProps) {
             Open on {platformLabel} ↗
           </a>
         </aside>
+
+        <CommentsSection
+          discussionId={discussion.id}
+          platform={discussion.sourcePlatform}
+          mediaId={discussion.externalMediaId}
+          initialPage={comments}
+        />
       </div>
     </main>
   );

@@ -6,11 +6,14 @@ type InstagramEmbedProps = {
   mediaId: string;
   mediaKind: "post" | "reel";
   title: string;
+  active?: boolean;
+  priority?: boolean;
 };
 
-export function InstagramPlayer({ mediaId, mediaKind, title, onError }: InstagramEmbedProps & { onError?: () => void }) {
+export function InstagramPlayer({ mediaId, mediaKind, title, active = true, priority = true, onError }: InstagramEmbedProps & { onError?: () => void }) {
   const mediaPath = mediaKind === "reel" ? "reel" : "p";
   const embedUrl = new URL(`https://www.instagram.com/${mediaPath}/${encodeURIComponent(mediaId)}/embed/captioned/`);
+  embedUrl.searchParams.set("autoplay", active ? "1" : "0");
 
   return (
     <iframe
@@ -19,7 +22,7 @@ export function InstagramPlayer({ mediaId, mediaKind, title, onError }: Instagra
       title={`Instagram ${mediaKind}: ${title}`}
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
       allowFullScreen
-      loading="eager"
+      loading={priority ? "eager" : "lazy"}
       referrerPolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation allow-top-navigation-by-user-activation"
       onError={onError}

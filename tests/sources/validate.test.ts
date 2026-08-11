@@ -17,6 +17,8 @@ describe("getSourceUrlValidationMessage", () => {
 
   it.each([
     "https://www.tiktok.com/@creator/video/7481234567890",
+    "https://vt.tiktok.com/ZS43h3CWj/",
+    "https://vm.tiktok.com/ZM123/",
     "https://www.instagram.com/reel/XYZ-987/"
   ])("accepts a supported source URL %s", (input) => {
     expect(getSourceUrlValidationMessage(input)).toBeNull();

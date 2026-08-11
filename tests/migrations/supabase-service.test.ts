@@ -24,4 +24,5 @@ describe("Supabase service RPC migration", () => {
     expect(migration).toMatch(/pg_advisory_xact_lock/i);
     expect(migration).toMatch(/security definer/i);
   });
+
 });

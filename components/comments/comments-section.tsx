@@ -136,6 +136,19 @@ export function CommentsSection({
         <h1 className="conversation-title" id="conversation-title">Say what’s missing.</h1>
         <p>{total} {total === 1 ? "comment" : "comments"} · newest first</p>
       </div>
+
+      <div className="comments-stream">
+        <div className="comment-list" aria-label="Comments">
+          {comments.length ? comments.map((comment) => <CommentRow key={comment.id} comment={comment} />) : (
+            <div className="comments-empty">
+              <h2>Be the first to respond.</h2>
+              <p>This public conversation starts with one honest thought.</p>
+            </div>
+          )}
+        </div>
+        {cursor ? <button className="load-older" type="button" onClick={loadMore} disabled={loadingMore}>{loadingMore ? "Loading older comments…" : "Load older comments"}</button> : null}
+      </div>
+
       <form className="comment-form" onSubmit={submit} noValidate>
         <label className="comment-body">
           <span className="comment-field-label">Add your thought</span>
@@ -169,16 +182,6 @@ export function CommentsSection({
         </div>
         <p className={message === "Comment posted." ? "form-success" : "form-error"} aria-live="polite">{message}</p>
       </form>
-
-      <div className="comment-list" aria-label="Comments">
-        {comments.length ? comments.map((comment) => <CommentRow key={comment.id} comment={comment} />) : (
-          <div className="comments-empty">
-            <h2>Be the first to respond.</h2>
-            <p>This public conversation starts with one honest thought.</p>
-          </div>
-        )}
-      </div>
-      {cursor ? <button className="load-older" type="button" onClick={loadMore} disabled={loadingMore}>{loadingMore ? "Loading older comments…" : "Load older comments"}</button> : null}
     </section>
   );
 }

@@ -15,6 +15,22 @@ describe("server Supabase configuration", () => {
     expect(environment.abuseHmacSecrets).toEqual(["a".repeat(32), "b".repeat(32)]);
   });
 
+  it("enables short links locally and fails closed by default in production", () => {
+    const base = {
+      APP_URL: "http://localhost:3000",
+      ABUSE_HMAC_SECRET: "a".repeat(32),
+      ACTIVATION_HMAC_SECRET: "b".repeat(32)
+    };
+
+    expect(parseServerEnvironment({ ...base, NODE_ENV: "development" }).shortLinksEnabled).toBe(true);
+    expect(parseServerEnvironment({ ...base, NODE_ENV: "production" }).shortLinksEnabled).toBe(false);
+    expect(parseServerEnvironment({
+      ...base,
+      NODE_ENV: "production",
+      SHORT_LINKS_ENABLED: "true"
+    }).shortLinksEnabled).toBe(true);
+  });
+
   it("accepts the legacy anonymous key name", () => {
     const environment = getSupabaseEnvironment({
       SUPABASE_URL: "https://project-ref.supabase.co",

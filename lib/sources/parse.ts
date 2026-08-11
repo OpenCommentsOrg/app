@@ -5,20 +5,32 @@ const TIKTOK_HOSTS = new Set(["tiktok.com", "www.tiktok.com", "m.tiktok.com"]);
 const TIKTOK_SHORT_HOSTS = new Set(["vm.tiktok.com", "vt.tiktok.com"]);
 const INSTAGRAM_HOSTS = new Set(["instagram.com", "www.instagram.com"]);
 
-export function parseSourceUrl(input: string): SourceReference {
-  let url: URL;
+function readSafeUrl(input: string): URL | null {
   try {
-    url = new URL(input.trim());
+    const url = new URL(input.trim());
+    if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
+    return url;
   } catch {
-    throw new DomainError("INVALID_URL", 400);
+    return null;
   }
+}
 
-  if (url.protocol !== "https:" || url.username || url.password || url.port) {
-    throw new DomainError("INVALID_URL", 400);
-  }
+export function isTikTokShortUrl(input: string): boolean {
+  const url = readSafeUrl(input);
+  return Boolean(
+    url
+    && TIKTOK_SHORT_HOSTS.has(url.hostname.toLowerCase())
+    && /^\/[A-Za-z0-9_-]{2,128}\/?$/.test(url.pathname)
+  );
+}
+
+export function parseSourceUrl(input: string): SourceReference {
+  const url = readSafeUrl(input);
+  if (!url) throw new DomainError("INVALID_URL", 400);
 
   const hostname = url.hostname.toLowerCase();
   if (TIKTOK_SHORT_HOSTS.has(hostname)) {
+    if (!isTikTokShortUrl(input)) throw new DomainError("UNSUPPORTED_URL", 400);
     throw new DomainError("SOURCE_UNRESOLVABLE", 422);
   }
 
