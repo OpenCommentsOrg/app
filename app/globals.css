@@ -644,6 +644,16 @@ a:focus-visible {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+.feed-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.feed-card-title-link:hover { text-decoration: underline; text-underline-offset: .18em; }
+.feed-card-title-link:focus-visible {
+  border-radius: .08em;
+  outline: 3px solid var(--accent);
+  outline-offset: .12em;
+}
 .feed-card-summary {
   max-width: 20rem;
   margin: 1.25rem 0 0;
@@ -815,6 +825,7 @@ a:focus-visible {
 .comment-form textarea:focus,
 .report-detail textarea:focus { background: var(--paper); border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
 .comment-body textarea { min-height: 7.5rem; font-size: 1.05rem; line-height: 1.5; }
+.comment-count[data-over-limit="true"] { color: var(--red); font-weight: 900; }
 .comment-name input { min-height: 3rem; }
 .comment-form-footer { display: flex; align-items: end; justify-content: flex-end; gap: 1rem; color: var(--muted); font-size: .75rem; }
 .comment-count { min-width: 3.2rem; padding-bottom: .9rem; font-variant-numeric: tabular-nums; text-align: right; }
@@ -836,6 +847,16 @@ a:focus-visible {
 .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 
 .comments-stream { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.comment-sticker { font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.05; }
+.comment-gif {
+  display: block;
+  width: min(100%, 28rem);
+  max-height: 28rem;
+  margin-top: .8rem;
+  border: 1px solid var(--line);
+  object-fit: contain;
+  background: #000;
+}
 .comment-list { border-top: 1px solid var(--ink); }
 .comment-row { padding: 1.8rem 0; border-bottom: 1px solid var(--line); }
 .comment-row header { display: flex; gap: .6rem; color: var(--muted); font-size: .76rem; }

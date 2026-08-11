@@ -28,6 +28,8 @@ describe("FeedCard", () => {
     expect(html).toContain("instagram-player instagram-player-reel");
     expect(html).toContain('loading="eager"');
     expect(html).toContain('href="/d/instagram/AbC_123"');
+    expect(html).toContain('<h3 title="The actual source title that continues for far too long in the feed"><a class="feed-card-title-link" href="/d/instagram/AbC_123">');
+    expect(html.match(/href="\/d\/instagram\/AbC_123"/g)).toHaveLength(2);
     expect(html).toContain("12 comments");
     expect(html).toContain("The actual source title that...");
     expect(html).not.toContain(">Instagram Reel</h3>");

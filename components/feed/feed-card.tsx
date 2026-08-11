@@ -60,7 +60,9 @@ export function FeedCard({ item, index, total }: { item: DiscussionFeedItem; ind
           </div>
           <div className="feed-card-details">
             <p className="feed-card-type">Now playing</p>
-            <h3 title={sourceTitle}>{displayTitle}</h3>
+            <h3 title={sourceTitle}>
+              <Link className="feed-card-title-link" href={href}>{displayTitle}</Link>
+            </h3>
             <p className="feed-card-summary">
               {item.visibleCommentCount} {item.visibleCommentCount === 1 ? "comment" : "comments"} in the independent discussion.
             </p>

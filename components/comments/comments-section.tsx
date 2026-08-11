@@ -1,7 +1,9 @@
 "use client";
 
-import { FormEvent, useRef, useState, useSyncExternalStore } from "react";
+import { ClipboardEvent, FormEvent, useRef, useState, useSyncExternalStore } from "react";
+import { normalizeGifUrl, parseCommentContent } from "@/lib/comments/media";
 import type { Comment, CommentPage } from "@/lib/comments/types";
+import { unicodeLength } from "@/lib/comments/validation";
 import type { SourcePlatform } from "@/lib/sources/types";
 import { ReportDialog } from "./report-dialog";
 
@@ -37,13 +39,20 @@ function relativeTime(value: string): string {
 }
 
 function CommentRow({ comment }: { comment: Comment }) {
+  const content = parseCommentContent(comment.body);
+
   return (
     <article className="comment-row">
       <header>
         <strong>{comment.name ?? "Anonymous"}</strong>
         <time dateTime={comment.createdAt}>{relativeTime(comment.createdAt)}</time>
       </header>
-      <p>{comment.body}</p>
+      {content.text ? <p className={content.stickerOnly ? "comment-sticker" : undefined}>{content.text}</p> : null}
+      {content.gifUrl ? (
+        // GIF URLs are restricted to direct GIPHY and Tenor HTTPS media URLs.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="comment-gif" src={content.gifUrl} alt="GIF reaction" loading="lazy" referrerPolicy="no-referrer" />
+      ) : null}
       <ReportDialog commentId={comment.id} />
     </article>
   );
@@ -69,6 +78,30 @@ export function CommentsSection({
   const [body, setBody] = useState("");
   const name = useSyncExternalStore(subscribeToDisplayName, readDisplayName, () => "");
   const submissionKey = useRef<string | null>(null);
+  const submissionBody = body.trim();
+  const submissionLength = unicodeLength(submissionBody);
+  const canSubmit = Boolean(submissionBody) && submissionLength <= 500;
+
+  function pasteIntoComment(event: ClipboardEvent<HTMLTextAreaElement>) {
+    const clipboardHtml = event.clipboardData.getData("text/html");
+    if (!clipboardHtml) return;
+
+    const clipboardDocument = new DOMParser().parseFromString(clipboardHtml, "text/html");
+    const pastedGifUrl = Array.from(clipboardDocument.images)
+      .map((image) => normalizeGifUrl(image.src))
+      .find((url): url is string => Boolean(url));
+    if (!pastedGifUrl) return;
+
+    event.preventDefault();
+    const start = event.currentTarget.selectionStart;
+    const end = event.currentTarget.selectionEnd;
+    const before = body.slice(0, start);
+    const after = body.slice(end);
+    const prefix = before && !before.endsWith("\n") ? `${before}\n` : before;
+    const suffix = after && !after.startsWith("\n") ? `\n${after}` : after;
+    setBody(`${prefix}${pastedGifUrl}${suffix}`);
+    submissionKey.current = null;
+  }
 
   function updateName(value: string) {
     displayNameFallback = value;
@@ -86,6 +119,10 @@ export function CommentsSection({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!submissionBody || submissionLength > 500) {
+      setMessage("Keep the comment within 500 characters.");
+      return;
+    }
     setPending(true);
     setMessage("");
     const form = event.currentTarget;
@@ -95,7 +132,7 @@ export function CommentsSection({
       const response = await fetch(`/api/discussions/${discussionId}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": submissionKey.current },
-        body: JSON.stringify({ name, body, website: String(data.get("website") ?? "") })
+        body: JSON.stringify({ name, body: submissionBody, website: String(data.get("website") ?? "") })
       });
       const result = await response.json() as { comment?: Comment; created?: boolean } | ApiError;
       if (!response.ok || !("comment" in result) || !result.comment) throw new Error("error" in result ? result.error?.message : undefined);
@@ -156,9 +193,9 @@ export function CommentsSection({
             name="body"
             value={body}
             onChange={(event) => { setBody(event.target.value); submissionKey.current = null; }}
-            maxLength={500}
+            onPaste={pasteIntoComment}
             rows={4}
-            placeholder="What do you want others to notice?"
+            placeholder="Type or paste text, emoji, stickers, or a direct GIPHY/Tenor GIF link…"
             required
             disabled={pending}
           />
@@ -177,8 +214,8 @@ export function CommentsSection({
         </label>
         <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         <div className="comment-form-footer">
-          <span className="comment-count">{[...body].length}/500</span>
-          <button className="primary-action" type="submit" disabled={pending || !body.trim()}>{pending ? "Posting…" : "Post comment"}</button>
+          <span className="comment-count" data-over-limit={submissionLength > 500}>{submissionLength}/500</span>
+          <button className="primary-action" type="submit" disabled={pending || !canSubmit}>{pending ? "Posting…" : "Post comment"}</button>
         </div>
         <p className={message === "Comment posted." ? "form-success" : "form-error"} aria-live="polite">{message}</p>
       </form>
