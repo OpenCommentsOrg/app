@@ -15,7 +15,7 @@ export function TikTokPlayer({
 }: TikTokEmbedProps & { onError?: () => void; playerRef?: RefObject<HTMLIFrameElement | null> }) {
   const playerUrl = new URL(`https://www.tiktok.com/player/v1/${encodeURIComponent(videoId)}`);
   playerUrl.searchParams.set("autoplay", "1");
-  playerUrl.searchParams.set("muted", "1");
+  playerUrl.searchParams.set("muted", "0");
   playerUrl.searchParams.set("controls", "1");
   playerUrl.searchParams.set("description", "1");
 
@@ -44,8 +44,22 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
   useEffect(() => {
     function receivePlayerMessage(event: MessageEvent) {
       if (event.origin !== "https://www.tiktok.com" || event.source !== playerRef.current?.contentWindow) return;
-      if (event.data?.["x-tiktok-player"] === true && event.data.type === "onPlayerReady") {
+      if (event.data?.["x-tiktok-player"] !== true) return;
+
+      if (event.data.type === "onPlayerReady") {
         setPlayerReady(true);
+        playerRef.current?.contentWindow?.postMessage(
+          { type: "unMute", "x-tiktok-player": true },
+          "https://www.tiktok.com"
+        );
+        playerRef.current?.contentWindow?.postMessage(
+          { type: "play", "x-tiktok-player": true },
+          "https://www.tiktok.com"
+        );
+      }
+
+      if (event.data.type === "onMute") {
+        setSoundEnabled(event.data.value === false);
       }
     }
 
@@ -69,14 +83,11 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
   return (
     <div className="tiktok-embed-shell">
       <TikTokPlayer {...props} playerRef={playerRef} onError={() => setLoadFailed(true)} />
-      <button
-        className="tiktok-sound-control"
-        type="button"
-        onClick={enableSound}
-        disabled={!playerReady || soundEnabled}
-      >
-        {soundEnabled ? "Sound enabled" : playerReady ? "Enable sound" : "Loading video…"}
-      </button>
+      {playerReady && !soundEnabled ? (
+        <button className="tiktok-sound-control" type="button" onClick={enableSound}>
+          Enable sound
+        </button>
+      ) : null}
     </div>
   );
 }

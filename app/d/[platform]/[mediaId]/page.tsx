@@ -7,6 +7,7 @@ import type { SourcePlatform } from "@/lib/sources/types";
 import { BrandMark } from "@/components/brand-mark";
 import { CommentsSection } from "@/components/comments/comments-section";
 import { SiteNav } from "@/components/site-nav";
+import { InstagramEmbed } from "@/components/instagram-embed";
 import { TikTokEmbed } from "@/components/tiktok-embed";
 import { listVisibleComments } from "@/lib/comments/repository";
 
@@ -118,12 +119,13 @@ export default async function DiscussionPage({ params }: PageProps) {
               title={sourceTitle}
             />
           ) : (
-            <p>
-              We don’t load third-party media automatically. The conversation remains
-              available if the source is removed or cannot be embedded.
-            </p>
+            <InstagramEmbed
+              mediaId={discussion.externalMediaId}
+              mediaKind={discussion.mediaKind === "reel" ? "reel" : "post"}
+              title={sourceTitle}
+            />
           )}
-          <p className="source-availability">If this video cannot be embedded, you can still read and post comments.</p>
+          <p className="source-availability">If this media cannot be embedded, you can still read and post comments.</p>
           <a className="source-link" href={discussion.normalizedSourceUrl} target="_blank" rel="noreferrer">
             Open on {platformLabel} ↗
           </a>

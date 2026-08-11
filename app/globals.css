@@ -852,6 +852,16 @@ a:focus-visible {
 .tiktok-sound-control:hover:not(:disabled) { background: var(--accent); }
 .tiktok-sound-control:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: -3px; }
 .tiktok-sound-control:disabled { cursor: default; opacity: .75; }
+.instagram-embed-shell { width: 100%; min-width: 0; margin: 1.25rem 0; overflow: hidden; background: white; }
+.instagram-player {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  background: white;
+  border: 0;
+}
+.instagram-player-reel { aspect-ratio: 9 / 16; }
+.instagram-player-post { aspect-ratio: 4 / 5; }
 .embed-fallback { margin: 1.25rem 0; padding: 1rem; border-left: 3px solid var(--red); }
 .source-card .source-availability { margin-bottom: 0; font-size: .8rem; }
 
