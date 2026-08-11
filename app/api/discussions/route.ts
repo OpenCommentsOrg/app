@@ -19,7 +19,6 @@ export async function POST(request: NextRequest) {
 
   try {
     const environment = getServerEnvironment();
-    console.log(`[${requestId}] POST /api/discussions`);
     if (!environment.publicWritesEnabled) throw new DomainError("WRITES_DISABLED", 503);
     assertJsonWriteRequest(request);
     await consumeDiscussionCreateLimit(getAbuseIdentity(request));
@@ -43,7 +42,6 @@ export async function POST(request: NextRequest) {
       { status: result.created ? 201 : 200, headers: { "x-request-id": requestId } }
     );
   } catch (error) {
-    console.error(`[${requestId}] POST /api/discussions failed`);
     return routeErrorResponse(error, requestId);
   }
 }
