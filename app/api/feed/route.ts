@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   const requestId = randomUUID();
   try {
-    const value = request.nextUrl.searchParams.get("sort") ?? "trending";
+    const value = request.nextUrl.searchParams.get("sort") ?? "latest";
     if (!feedSorts.includes(value as FeedSort)) throw new DomainError("INVALID_CURSOR", 400, { param: "sort" });
     const rawLimit = request.nextUrl.searchParams.get("limit");
     const limit = rawLimit === null ? 20 : Number(rawLimit);

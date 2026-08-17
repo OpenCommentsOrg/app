@@ -19,11 +19,15 @@ export type DiscussionFeedItem = {
   } | null;
 };
 
-export type FeedPage = { items: DiscussionFeedItem[]; nextCursor: string | null };
+export type FeedPage = {
+  items: DiscussionFeedItem[];
+  nextCursor: string | null;
+  total: number;
+};
 
 export const feedSorts: readonly FeedSort[] = ["trending", "latest", "most-commented"];
 
 export function parseFeedSort(value: string | string[] | null | undefined): FeedSort {
   const candidate = Array.isArray(value) ? value[0] : value;
-  return feedSorts.includes(candidate as FeedSort) ? candidate as FeedSort : "trending";
+  return feedSorts.includes(candidate as FeedSort) ? candidate as FeedSort : "latest";
 }

@@ -15,7 +15,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const query = await searchParams;
   const sort = parseFeedSort(query.sort);
-  const isCanonical = sort === "trending" && !query.sort;
+  const isCanonical = sort === "latest" && !query.sort;
   return {
     title: "Public conversation feed",
     description: "Discover active independent discussions about TikTok and Instagram posts.",

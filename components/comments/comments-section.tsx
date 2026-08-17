@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardEvent, FormEvent, useRef, useState, useSyncExternalStore } from "react";
+import { ClipboardEvent, FormEvent, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { normalizeGifUrl, parseCommentContent } from "@/lib/comments/media";
 import type { Comment, CommentPage } from "@/lib/comments/types";
 import { unicodeLength } from "@/lib/comments/validation";
@@ -28,6 +28,10 @@ function subscribeToDisplayName(onStoreChange: () => void): () => void {
     window.removeEventListener("storage", onStoreChange);
     window.removeEventListener(DISPLAY_NAME_EVENT, onStoreChange);
   };
+}
+
+function subscribeToStaticCapability(): () => void {
+  return () => undefined;
 }
 
 function relativeTime(value: string): string {
@@ -74,13 +78,21 @@ export function CommentsSection({
   const [cursor, setCursor] = useState(initialPage.nextCursor);
   const [pending, setPending] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [paginationError, setPaginationError] = useState("");
   const [message, setMessage] = useState("");
   const [body, setBody] = useState("");
   const name = useSyncExternalStore(subscribeToDisplayName, readDisplayName, () => "");
   const submissionKey = useRef<string | null>(null);
+  const paginationSentinel = useRef<HTMLDivElement>(null);
+  const loadingMoreRef = useRef(false);
   const submissionBody = body.trim();
   const submissionLength = unicodeLength(submissionBody);
   const canSubmit = Boolean(submissionBody) && submissionLength <= 500;
+  const automaticPagination = useSyncExternalStore(
+    subscribeToStaticCapability,
+    () => typeof IntersectionObserver !== "undefined",
+    () => true
+  );
 
   function pasteIntoComment(event: ClipboardEvent<HTMLTextAreaElement>) {
     const clipboardHtml = event.clipboardData.getData("text/html");
@@ -148,23 +160,36 @@ export function CommentsSection({
     }
   }
 
-  async function loadMore() {
-    if (!cursor || loadingMore) return;
+  const loadMore = useCallback(async () => {
+    if (!cursor || loadingMoreRef.current) return;
+    loadingMoreRef.current = true;
     setLoadingMore(true);
-    setMessage("");
+    setPaginationError("");
     try {
-      const response = await fetch(`/api/discussions/${platform}/${mediaId}?limit=50&cursor=${encodeURIComponent(cursor)}`);
+      const response = await fetch(`/api/discussions/${platform}/${mediaId}?limit=20&cursor=${encodeURIComponent(cursor)}`);
       const result = await response.json() as { comments?: CommentPage } | ApiError;
       if (!response.ok || !("comments" in result) || !result.comments) throw new Error("error" in result ? result.error?.message : undefined);
       setComments((current) => [...current, ...result.comments!.items.filter((item) => !current.some((existing) => existing.id === item.id))]);
       setCursor(result.comments.nextCursor);
       setTotal(result.comments.total);
     } catch (cause) {
-      setMessage(cause instanceof Error && cause.message ? cause.message : "Couldn’t load older comments. Try again.");
+      setPaginationError(cause instanceof Error && cause.message ? cause.message : "Couldn’t load older comments. Try again.");
     } finally {
+      loadingMoreRef.current = false;
       setLoadingMore(false);
     }
-  }
+  }, [cursor, mediaId, platform]);
+
+  useEffect(() => {
+    const sentinel = paginationSentinel.current;
+    if (!cursor || !sentinel) return;
+    if (!automaticPagination) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void loadMore();
+    }, { rootMargin: "320px 0px" });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [automaticPagination, cursor, loadMore]);
 
   return (
     <section className="comments-section" aria-labelledby="conversation-title">
@@ -183,7 +208,19 @@ export function CommentsSection({
             </div>
           )}
         </div>
-        {cursor ? <button className="load-older" type="button" onClick={loadMore} disabled={loadingMore}>{loadingMore ? "Loading older comments…" : "Load older comments"}</button> : null}
+        <div ref={paginationSentinel} className="comments-pagination" aria-live="polite">
+          {loadingMore ? <p>Loading older comments…</p> : null}
+          {paginationError ? (
+            <>
+              <p className="feed-error" role="alert">{paginationError}</p>
+              <button className="load-older" type="button" onClick={() => { void loadMore(); }}>Try again</button>
+            </>
+          ) : null}
+          {cursor && !automaticPagination && !paginationError ? (
+            <button className="load-older" type="button" onClick={() => { void loadMore(); }} disabled={loadingMore}>Load older comments</button>
+          ) : null}
+          {!cursor && comments.length ? <p className="comments-end">You’ve reached the beginning of the conversation.</p> : null}
+        </div>
       </div>
 
       <form className="comment-form" onSubmit={submit} noValidate>

@@ -23,7 +23,7 @@ export function decodeFeedCursor(value: string | null | undefined, sort: FeedSor
     if (typeof cursor.snapshotAt !== "string" || Number.isNaN(Date.parse(cursor.snapshotAt))) throw new Error();
     if (typeof cursor.lastActivityAt !== "string" || Number.isNaN(Date.parse(cursor.lastActivityAt))) throw new Error();
     if (!Number.isSafeInteger(cursor.score) || cursor.score! < 0) throw new Error();
-    if (!Number.isSafeInteger(cursor.count) || cursor.count! < 1) throw new Error();
+    if (!Number.isSafeInteger(cursor.count) || cursor.count! < 0) throw new Error();
     if (
       typeof cursor.id !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(cursor.id)

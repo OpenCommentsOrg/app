@@ -57,16 +57,24 @@ export async function listFeed(input: {
   const cursor = decodeFeedCursor(input.cursor, input.sort);
   const snapshotAt = cursor ? new Date(cursor.snapshotAt) : input.snapshotAt ?? new Date();
   const client = supabase.getAdminClient();
-  const { data, error } = await client.rpc("list_discussion_feed", {
-    p_sort: input.sort,
-    p_snapshot_at: snapshotAt.toISOString(),
-    p_cursor_score: cursor?.score ?? null,
-    p_cursor_count: cursor?.count ?? null,
-    p_cursor_activity_at: cursor?.lastActivityAt ?? null,
-    p_cursor_id: cursor?.id ?? null,
-    p_limit: limit + 1
-  });
-  if (error) throw new DomainError("INTERNAL_ERROR", 503, { cause: error });
+  const snapshotIso = snapshotAt.toISOString();
+  const [{ data, error }, { count, error: countError }] = await Promise.all([
+    client.rpc("list_discussion_feed", {
+      p_sort: input.sort,
+      p_snapshot_at: snapshotIso,
+      p_cursor_score: cursor?.score ?? null,
+      p_cursor_count: cursor?.count ?? null,
+      p_cursor_activity_at: cursor?.lastActivityAt ?? null,
+      p_cursor_id: cursor?.id ?? null,
+      p_limit: limit + 1
+    }),
+    client
+      .from("discussions")
+      .select("id", { count: "exact", head: true })
+      .eq("lifecycle", "active")
+      .lte("created_at", snapshotIso)
+  ]);
+  if (error || countError) throw new DomainError("INTERNAL_ERROR", 503, { cause: error ?? countError });
   const rows = (data ?? []) as FeedRow[];
 
   const hasMore = rows.length > limit;
@@ -98,10 +106,11 @@ export async function listFeed(input: {
 
   return {
     items,
+    total: count ?? items.length,
     nextCursor: hasMore && last
       ? encodeFeedCursor({
           sort: input.sort,
-          snapshotAt: snapshotAt.toISOString(),
+          snapshotAt: snapshotIso,
           score: last.trending_score,
           count: last.visible_comment_count,
           lastActivityAt: new Date(last.last_activity_at).toISOString(),

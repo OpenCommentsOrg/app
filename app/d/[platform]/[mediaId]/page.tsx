@@ -70,7 +70,7 @@ export default async function DiscussionPage({ params }: PageProps) {
   const platformLabel = discussion.sourcePlatform === "tiktok" ? "TikTok" : "Instagram";
   const [source, comments] = await Promise.all([
     getSourceMetadata(discussion),
-    listVisibleComments(discussion.id, { limit: 50 })
+    listVisibleComments(discussion.id, { limit: 20 })
   ]);
   const sourceTitle = source.title ?? `${platformLabel} ${discussion.mediaKind}`;
   const displaySourceTitle = truncateSourceTitle(sourceTitle, 64);

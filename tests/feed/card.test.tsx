@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FeedCard } from "@/components/feed/feed-card";
+import { FeedStream } from "@/components/feed/feed-stream";
 import type { DiscussionFeedItem } from "@/lib/feed/types";
 
 const item: DiscussionFeedItem = {
@@ -42,14 +43,27 @@ describe("FeedCard", () => {
     expect(html.indexOf("feed-card-pagination")).toBeLessThan(html.indexOf("feed-card-media"));
   });
 
-  it("does not mount videos below the first feed item until they scroll into view", () => {
+  it("mounts the current video regardless of its position in the result set", () => {
     const html = renderToStaticMarkup(<FeedCard item={{ ...item, sourcePlatform: "tiktok", mediaKind: "video" }} index={1} total={3} />);
 
-    expect(html).not.toContain("www.tiktok.com/player/v1/AbC_123");
-    expect(html).not.toContain("tiktok-player");
-    expect(html).toContain("feed-media-placeholder-video");
+    expect(html).toContain("www.tiktok.com/player/v1/AbC_123");
+    expect(html).toContain("tiktok-player");
     expect(html).toContain('data-autoplay-on-scroll="true"');
     expect(html).toContain("02 / 03");
+  });
+
+  it("renders only one card and one media iframe in the feed viewer", () => {
+    const html = renderToStaticMarkup(
+      <FeedStream
+        sort="latest"
+        initialPage={{ items: [item, { ...item, id: "10000000-0000-4000-8000-000000000002", externalMediaId: "Second_456" }], nextCursor: null, total: 2 }}
+      />
+    );
+
+    expect(html.match(/class="feed-card"/g)).toHaveLength(1);
+    expect(html.match(/<iframe/g)).toHaveLength(1);
+    expect(html).toContain("01 / 02");
+    expect(html).not.toContain("Second_456");
   });
 
   it("renders a saved video before it has any comments", () => {
@@ -61,5 +75,17 @@ describe("FeedCard", () => {
     expect(html).toContain("No comments yet. Start the conversation.");
     expect(html).toContain("0 comments");
     expect(html).not.toContain("Latest comment");
+  });
+
+  it("locks navigation and shows a loading state while the next embed starts", () => {
+    const html = renderToStaticMarkup(
+      <FeedCard item={item} index={1} total={3} canPrevious={false} canNext={false} mediaLoading />
+    );
+
+    expect(html).toContain("Loading next video…");
+    expect(html).toContain('data-loading="true"');
+    expect(html).toContain('aria-label="Previous video" disabled=""');
+    expect(html).toContain('aria-label="Next video" disabled=""');
+    expect(html.match(/<iframe/g)).toHaveLength(1);
   });
 });

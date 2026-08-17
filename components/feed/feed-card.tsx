@@ -14,7 +14,29 @@ function relativeTime(value: string): string {
   return `${Math.floor(seconds / 86400)}d ago`;
 }
 
-export function FeedCard({ item, index, total }: { item: DiscussionFeedItem; index: number; total: number }) {
+export function FeedCard({
+  item,
+  index,
+  total,
+  onPrevious,
+  onNext,
+  canPrevious = index > 0,
+  canNext = index < total - 1,
+  loadingNext = false,
+  mediaLoading = false,
+  onMediaReady
+}: {
+  item: DiscussionFeedItem;
+  index: number;
+  total: number;
+  onPrevious?: () => void;
+  onNext?: () => void;
+  canPrevious?: boolean;
+  canNext?: boolean;
+  loadingNext?: boolean;
+  mediaLoading?: boolean;
+  onMediaReady?: () => void;
+}) {
   const platform = item.sourcePlatform === "tiktok" ? "TikTok" : "Instagram";
   const media = item.mediaKind === "reel" ? "Reel" : item.mediaKind === "post" ? "Post" : "Video";
   const sourceTitle = item.sourceTitle?.trim() || `${platform} ${media}`;
@@ -22,7 +44,7 @@ export function FeedCard({ item, index, total }: { item: DiscussionFeedItem; ind
   const href = `/d/${item.sourcePlatform}/${item.externalMediaId}` as Route;
 
   return (
-    <article className="feed-card" id={`feed-item-${index + 1}`}>
+    <article className="feed-card" id={`feed-item-${index + 1}`} aria-label={`Video ${index + 1} of ${total}`}>
       <div className="feed-card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
       <div className="feed-card-body">
         <div className="feed-card-kicker">
@@ -34,8 +56,8 @@ export function FeedCard({ item, index, total }: { item: DiscussionFeedItem; ind
             <button
               type="button"
               aria-label="Previous video"
-              disabled={index === 0}
-              onClick={() => document.getElementById(`feed-item-${index}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+              disabled={!canPrevious}
+              onClick={onPrevious}
             >
               <span aria-hidden="true">↑</span>
             </button>
@@ -43,20 +65,22 @@ export function FeedCard({ item, index, total }: { item: DiscussionFeedItem; ind
             <button
               type="button"
               aria-label="Next video"
-              disabled={index === total - 1}
-              onClick={() => document.getElementById(`feed-item-${index + 2}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+              disabled={!canNext || loadingNext}
+              onClick={onNext}
             >
-              <span aria-hidden="true">↓</span>
+              <span aria-hidden="true">{loadingNext ? "…" : "↓"}</span>
             </button>
           </nav>
-          <div className="feed-card-media">
+          <div className="feed-card-media" data-loading={mediaLoading ? "true" : "false"}>
             <FeedMedia
               platform={item.sourcePlatform}
               mediaId={item.externalMediaId}
               mediaKind={item.mediaKind}
               title={sourceTitle}
-              priority={index === 0}
+              priority
+              onReady={onMediaReady}
             />
+            {mediaLoading ? <div className="feed-media-loading" role="status">Loading next video…</div> : null}
           </div>
           <div className="feed-card-details">
             <p className="feed-card-type">Now playing</p>

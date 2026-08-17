@@ -7,6 +7,7 @@ type TikTokEmbedProps = {
   title: string;
   active?: boolean;
   priority?: boolean;
+  onLoad?: () => void;
 };
 
 export function TikTokPlayer({
@@ -14,6 +15,7 @@ export function TikTokPlayer({
   title,
   active = true,
   priority = true,
+  onLoad,
   onError,
   playerRef
 }: TikTokEmbedProps & { onError?: () => void; playerRef?: RefObject<HTMLIFrameElement | null> }) {
@@ -35,6 +37,7 @@ export function TikTokPlayer({
       referrerPolicy="strict-origin-when-cross-origin"
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"
       onError={onError}
+      onLoad={onLoad}
     />
   );
 }
@@ -91,7 +94,10 @@ export function TikTokEmbed(props: TikTokEmbedProps) {
 
   return (
     <div className="tiktok-embed-shell">
-      <TikTokPlayer {...props} playerRef={playerRef} onError={() => setLoadFailed(true)} />
+      <TikTokPlayer {...props} playerRef={playerRef} onError={() => {
+        setLoadFailed(true);
+        props.onLoad?.();
+      }} />
       {active && playerReady && !soundEnabled ? (
         <button className="tiktok-sound-control" type="button" onClick={enableSound}>
           Enable sound

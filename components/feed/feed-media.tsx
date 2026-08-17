@@ -11,11 +11,12 @@ type FeedMediaProps = {
   mediaKind: MediaKind;
   title: string;
   priority?: boolean;
+  onReady?: () => void;
 };
 
 const FEED_MEDIA_ACTIVATE_EVENT = "independent-comments:feed-media-activate";
 
-export function FeedMedia({ platform, mediaId, mediaKind, title, priority = false }: FeedMediaProps) {
+export function FeedMedia({ platform, mediaId, mediaKind, title, priority = false, onReady }: FeedMediaProps) {
   const shellRef = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(priority);
   const mediaKey = `${platform}:${mediaId}`;
@@ -68,6 +69,7 @@ export function FeedMedia({ platform, mediaId, mediaKind, title, priority = fals
           title={title}
           active
           priority={priority}
+          onLoad={onReady}
         />
       </div>
     );
@@ -82,6 +84,7 @@ export function FeedMedia({ platform, mediaId, mediaKind, title, priority = fals
         title={title}
         active
         priority={priority}
+        onLoad={onReady}
       />
     </div>
   );

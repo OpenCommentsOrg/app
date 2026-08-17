@@ -2,7 +2,7 @@ import Link from "next/link";
 import { listFeed } from "@/lib/feed/repository";
 import type { FeedSort } from "@/lib/feed/types";
 import { FeedFilters } from "./feed-filters";
-import { FeedList } from "./feed-list";
+import { FeedStream } from "./feed-stream";
 
 export async function HomeFeedPreview({ sort }: { sort: FeedSort }) {
   let page;
@@ -36,7 +36,7 @@ export async function HomeFeedPreview({ sort }: { sort: FeedSort }) {
         <Link className="see-all-link" href={`/feed?sort=${sort}`}>See all conversations →</Link>
       </div>
       <FeedFilters active={sort} location="home" />
-      <FeedList items={page.items} />
+      <FeedStream initialPage={page} sort={sort} preview />
       <Link className="see-all-mobile" href={`/feed?sort=${sort}`}>See all conversations →</Link>
     </section>
   );
