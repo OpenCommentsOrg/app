@@ -3,7 +3,7 @@ import { z } from "zod";
 
 const serverEnvironmentSchema = z.object({
   APP_URL: z.string().url().refine((value) => value.startsWith("http://") || value.startsWith("https://")),
-  PRODUCT_NAME: z.string().trim().min(1).max(100).default("Independent Comments"),
+  PRODUCT_NAME: z.string().trim().min(1).max(100).default("imustcomment"),
   PUBLIC_WRITES_ENABLED: z.enum(["true", "false"]).default("false"),
   SHORT_LINKS_ENABLED: z.enum(["true", "false"]).optional(),
   NODE_ENV: z.enum(["development", "test", "production"]).optional(),

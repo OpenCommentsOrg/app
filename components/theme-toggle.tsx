@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 type Theme = "light" | "dark";
 
-const themeKey = "independent-comments-theme";
+const themeKey = "imustcomment-theme";
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;

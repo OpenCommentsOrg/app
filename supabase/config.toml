@@ -1,4 +1,4 @@
-project_id = "independent-media-discussions"
+project_id = "imustcomment"
 
 [api]
 enabled = true

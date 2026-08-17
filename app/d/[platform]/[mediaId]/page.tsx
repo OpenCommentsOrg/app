@@ -84,7 +84,7 @@ export default async function DiscussionPage({ params }: PageProps) {
     name: `${sourceTitle} — comments and discussion`,
     url: canonicalUrl,
     datePublished: discussion.createdAt,
-    isPartOf: { "@type": "WebSite", name: "Independent Comments", url: process.env.APP_URL ?? "http://localhost:3000" },
+    isPartOf: { "@type": "WebSite", name: "imustcomment", url: process.env.APP_URL ?? "http://localhost:3000" },
     about: {
       "@type": "SocialMediaPosting",
       url: discussion.normalizedSourceUrl,
@@ -100,7 +100,7 @@ export default async function DiscussionPage({ params }: PageProps) {
       <header className="discussion-header">
         <Link className="wordmark discussion-wordmark" href="/">
           <BrandMark className="wordmark-mark" />
-          <span>Independent Comments</span>
+          <span>imustcomment</span>
         </Link>
         <SiteNav active="discussion" />
       </header>

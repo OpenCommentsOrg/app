@@ -48,8 +48,8 @@ export class SupabaseService {
  * should construct a Supabase client directly.
  */
 const globalSupabase = globalThis as typeof globalThis & {
-  openCommentsSupabaseService?: SupabaseService;
+  imustCommentSupabaseService?: SupabaseService;
 };
 
 export const supabase =
-  globalSupabase.openCommentsSupabaseService ??= new SupabaseService();
+  globalSupabase.imustCommentSupabaseService ??= new SupabaseService();

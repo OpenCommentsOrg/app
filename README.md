@@ -1,6 +1,6 @@
-# Independent media discussions
+# imustcomment
 
-A public discussion page for TikTok and Instagram media whose conversation needs somewhere else to live. The public name is intentionally undecided; branding is isolated behind copy and the server-side `PRODUCT_NAME` setting.
+A public discussion page for TikTok and Instagram media whose conversation needs somewhere else to live.
 
 ## Stack
 
@@ -22,6 +22,8 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000). The setup command preserves an existing `.env.local`, starts local Supabase, applies migrations, and loads a provider-independent seed discussion.
 
 For hosted Supabase, set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`. All access goes through the server-only Supabase service; the service-role key is never exposed to the browser.
+
+For the production deployment, set `APP_URL=https://www.imustcomment.space` and `PRODUCT_NAME=imustcomment`. Keep the localhost `APP_URL` from `.env.example` for local development.
 
 Run `npm run dev:doctor` when setup fails. Public writes default to disabled; use `PUBLIC_WRITES_ENABLED=true` only in local development until the trusted-IP abuse-control slice is complete.
 

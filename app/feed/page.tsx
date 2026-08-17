@@ -33,9 +33,9 @@ export default async function FeedPage({ searchParams }: Props) {
     <main id="main-content" className="feed-shell">
       <InteractiveGrid />
       <header className="masthead feed-masthead">
-        <Link className="wordmark" href="/" aria-label="Independent Comments home">
+        <Link className="wordmark" href="/" aria-label="imustcomment home">
           <BrandMark className="wordmark-mark" />
-          <span>Independent<br />Comments</span>
+          <span>imustcomment</span>
         </Link>
         <SiteNav active="feed" />
       </header>

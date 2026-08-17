@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Independent Comments — the conversation can continue";
+export const alt = "imustcomment — the conversation can continue";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
           <path fill="#111827" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" d="M9 15h21a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H20l-10 7v-7H9a8 8 0 0 1-8-8V23a8 8 0 0 1 8-8Z" />
           <path fill="#ffffff" d="M11 26h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4z" />
         </svg>
-        Independent Comments
+        imustcomment
       </div>
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 1000 }}>
         <div style={{ color: "#2563eb", fontSize: 24, fontWeight: 800, marginBottom: 22 }}>THE POST IS THEIRS.</div>

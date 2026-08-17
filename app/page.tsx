@@ -19,9 +19,9 @@ export default function HomePage({ searchParams }: { searchParams: Promise<Recor
     <main id="main-content" className="home-shell">
       <InteractiveGrid />
       <header className="masthead" aria-label="Site header">
-        <Link className="wordmark" href="/" aria-label="Independent Comments home">
+        <Link className="wordmark" href="/" aria-label="imustcomment home">
           <BrandMark className="wordmark-mark" />
-          <span>Independent<br />Comments</span>
+          <span>imustcomment</span>
         </Link>
         <div className="masthead-actions">
           <SiteNav active="home" />
