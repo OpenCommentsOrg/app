@@ -1,3 +1,3 @@
 [build.environment]
-  # These values appear intentionally in public metadata and generated pages.
-  SECRETS_SCAN_OMIT_KEYS = "APP_URL,PRODUCT_NAME"
+  # Public metadata and an obsolete nonsecret setting can match generated output.
+  SECRETS_SCAN_OMIT_KEYS = "APP_URL,PRODUCT_NAME,publicWritesEnabled"

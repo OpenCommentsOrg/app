@@ -62,7 +62,7 @@ export function getSupabaseEnvironment(
   environment: Record<string, string | undefined> = process.env
 ): SupabaseEnvironment {
   const url = environment.SUPABASE_URL;
-  const anonKey = environment.SUPABASE_ANON_KEY ?? environment.SUPABASE_KEY ?? "345";
+  const anonKey = environment.SUPABASE_ANON_KEY ?? environment.SUPABASE_KEY;
   const serviceRoleKey = environment.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url) throw new Error("SUPABASE_URL is missing");

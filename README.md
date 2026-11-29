@@ -31,11 +31,11 @@ TikTok mobile short links are enabled by default in local development and disabl
 
 ## Netlify deployment
 
-`APP_URL` and `PRODUCT_NAME` appear in public page metadata. `netlify.toml` excludes only these two keys from secret scanning; credentials and HMAC secrets remain scanned.
+`APP_URL` and `PRODUCT_NAME` appear in public page metadata. `netlify.toml` excludes these two keys and the obsolete nonsecret `publicWritesEnabled` setting from secret scanning; credentials and HMAC secrets remain scanned. A leftover `publicWritesEnabled=development` variable otherwise matches ordinary framework output because Netlify scans secret values, not variable names.
 
 Remove `publicWritesEnabled` and `SUPABASE_DATABASE_PASSWORD` from Netlify's environment variables. The writes switch is `PUBLIC_WRITES_ENABLED`; this app connects through the Supabase API using its URL and keys, without a database password.
 
-Production Turbopack filesystem caching is disabled because its compiler cache can retain build-time environment values. After deploying this configuration, clear Netlify's build cache and retry the deploy once to remove existing `.next/cache/turbopack` files. Later production builds will compile without that persistent cache; development caching remains enabled.
+Production Turbopack filesystem caching is disabled because its compiler cache can retain build-time environment values. For the first deploy with this configuration, clear Netlify's build cache and retry the deploy to remove existing `.next/cache/turbopack` files. Later production builds will compile without that persistent cache; development caching remains enabled.
 
 ## Verification
 

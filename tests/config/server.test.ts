@@ -40,6 +40,13 @@ describe("server Supabase configuration", () => {
     expect(environment.anonKey).toBe("legacy-anon-key");
   });
 
+  it("rejects a missing anonymous key when the other connection values are set", () => {
+    expect(() => getSupabaseEnvironment({
+      SUPABASE_URL: "https://project-ref.supabase.co",
+      SUPABASE_SERVICE_ROLE_KEY: "service-role-key"
+    })).toThrow("SUPABASE_ANON_KEY is missing");
+  });
+
   it("requires all three Supabase connection values", () => {
     expect(() => getSupabaseEnvironment({})).toThrow("SUPABASE_URL is missing");
     expect(() => getSupabaseEnvironment({
