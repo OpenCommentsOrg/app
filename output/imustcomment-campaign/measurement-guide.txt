@@ -1,0 +1,18 @@
+MANUAL PILOT MEASUREMENT
+Objective: 10 non-team comments across at least 5 campaign-featured discussions,
+with at least 3 discussions receiving a second non-team comment.
+This is an initial learning target, not a guaranteed result or statistical proof.
+
+At launch, day 7 and day 14:
+1. Record native views, retention, shares and link taps where the platform provides them.
+2. Record the URLs and visible comment counts of featured discussions.
+3. Subtract known founder/team test comments; record genuine comments separately.
+4. Compare Short A and B using the same production format and similar distribution conditions.
+5. Record questions that show confusion about copy/paste or where the replies appear.
+6. Use platform/account evidence, not guessed visitor-level attribution.
+
+No analytics SDK is installed by this campaign package.
+Do not describe aggregate public activity as a verified count of unique users.
+Before launch, prepare 8 real public-video discussions (6 funny/relatable, 2 lighthearted debate)
+and invite genuine first reactions. Source recommendations and invitations are prepared by the owner;
+do not invent replies or send unsolicited messages.

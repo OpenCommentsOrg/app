@@ -12,6 +12,7 @@ import { InstagramEmbed } from "@/components/instagram-embed";
 import { InteractiveGrid } from "@/components/interactive-grid";
 import { TikTokEmbed } from "@/components/tiktok-embed";
 import { listVisibleComments } from "@/lib/comments/repository";
+import { DiscussionMedia } from "@/components/discussion-media";
 
 export const dynamic = "force-dynamic";
 
@@ -110,19 +111,21 @@ export default async function DiscussionPage({ params }: PageProps) {
           <p className="source-label">Source · {platformLabel}</p>
           <h2 id="source-title" title={sourceTitle}>{displaySourceTitle}</h2>
           {source.authorName ? <p className="source-author">Posted by {source.authorName}</p> : null}
-          {discussion.sourcePlatform === "tiktok" ? (
-            <TikTokEmbed
-              videoId={discussion.externalMediaId}
-              title={sourceTitle}
-            />
-          ) : (
-            <InstagramEmbed
-              mediaId={discussion.externalMediaId}
-              mediaKind={discussion.mediaKind === "reel" ? "reel" : "post"}
-              title={sourceTitle}
-            />
-          )}
-          <p className="source-availability">If this media cannot be embedded, you can still read and post comments.</p>
+          <DiscussionMedia>
+            {discussion.sourcePlatform === "tiktok" ? (
+              <TikTokEmbed
+                videoId={discussion.externalMediaId}
+                title={sourceTitle}
+              />
+            ) : (
+              <InstagramEmbed
+                mediaId={discussion.externalMediaId}
+                mediaKind={discussion.mediaKind === "reel" ? "reel" : "post"}
+                title={sourceTitle}
+              />
+            )}
+            <p className="source-availability">If this media cannot be embedded, you can still read and post comments.</p>
+          </DiscussionMedia>
           <a className="source-link" href={discussion.normalizedSourceUrl} target="_blank" rel="noreferrer">
             Open on {platformLabel} ↗
           </a>
@@ -133,6 +136,7 @@ export default async function DiscussionPage({ params }: PageProps) {
           platform={discussion.sourcePlatform}
           mediaId={discussion.externalMediaId}
           initialPage={comments}
+          canonicalUrl={canonicalUrl}
         />
       </div>
     </main>

@@ -1,0 +1,153 @@
+IMUSTCOMMENT — COMMENTS OFF CAMPAIGN
+Creative draft | 29 November 2026
+
+CAMPAIGN IDEA
+Comments are off. Yours don’t have to be.
+
+Show a familiar moment: someone watches an entertaining or thought-provoking public video, opens the comments, and discovers they are disabled. The solution is a separate public discussion on imustcomment: copy the source link, paste it into the website, open the discussion, add a thought, and share that discussion with other viewers.
+
+PRIMARY AUDIENCE
+Working hypothesis: people who enjoy public TikTok and Instagram videos and instinctively head to the comments for jokes, reactions and different opinions. Start with entertainment and relatable humour. The secondary angle is a video that gets people talking or disagreeing. Geography, language and paid budget remain undecided.
+
+WHAT WE ARE SELLING
+A place for the conversation when the original comment section is closed.
+A second reason to return: discover the public videos and discussions other people have brought over.
+Primary action: start or join a discussion.
+Return action: share the discussion and check back for new replies.
+
+Do not equate disabled comments with funny or controversial content as an established fact. That is the founder’s audience insight to test through the actual videos people submit. The app currently accepts supported public links more broadly; it does not certify that a source’s comments are disabled.
+The comments shown on imustcomment are independent replies posted there; they are not recovered or imported platform comments.
+
+VISUAL SYSTEM
+Use the existing logo in public/logo.png, lowercase imustcomment wordmark, cobalt #2563EB, ink #111827 and white.
+Oversized, readable hooks; one clear action per graphic; a video-to-conversation visual motif.
+First-round concept board: A — familiar phone interaction; B — funny-video/comment-reader energy; C — direct cobalt typography.
+No Arvello headphones, purple/gold identity, phone number or music-service offer.
+Use original or permission-cleared video in the actual ad. Demo comments must be visibly marked illustrative; use actual product footage for final production.
+
+PRIMARY 20-SECOND AD — “COMMENTS OFF?”
+Format: vertical 9:16. Screen-led; understandable with sound off.
+0–3 seconds:
+A short entertaining clip plays, followed by the disabled-comment state.
+Overlay: “You came for the comments.”
+Then: “Comments are off.”
+Sound: brief playful cut or pause, without covering the message.
+3–6 seconds:
+Show the share menu and “Copy link”.
+Voiceover: “Comments off? Copy the video link.”
+Overlay: “1. Copy the link.”
+6–10 seconds:
+Open imustcomment.space. Paste the copied public link. Tap “Open discussion”.
+Voiceover: “Paste it at imustcomment dot space.”
+Overlay: “2. Paste it here.”
+10–15 seconds:
+Show the actual discussion page and a clearly illustrative first reply.
+Example: “I watched this three times and still wasn’t ready 😂”
+Voiceover: “Start the conversation, or join one already there.”
+Overlay: “3. Add your take.”
+15–18 seconds:
+Show sharing the discussion URL with a friend.
+Voiceover: “Share the discussion. Come back for the replies.”
+18–20 seconds:
+Brand end card.
+“Comments are off. Yours don’t have to be.”
+“imustcomment.space”
+End card CTA: “Copy the link. Start the conversation.”
+
+If a source embed is unavailable, the final demo must reflect the real fallback rather than simulate working playback.
+The ad shows independent conversation on imustcomment; it does not depict unlocking the creator’s original comment section.
+
+PRIMARY AD CAPTION
+The video was funny. You went straight to the comments. And… they’re off. 😭
+Copy the public TikTok or Instagram video link, paste it at imustcomment.space and add your take.
+If someone has already opened the discussion, join in. If you’re first, start it and share the discussion with your people.
+Comments are off. Yours don’t have to be.
+#imustcomment #CommentsOff
+
+ALTERNATE 12-SECOND AD — “I CAME FOR THE COMMENTS”
+0–3: Watch a funny clip. Text: “Me heading straight to the comments 😂”
+3–5: Disabled-comment state. Text: “Comments are off.”
+5–9: Fast, clear screen recording: copy link → paste at imustcomment.space → open discussion.
+9–12: “The conversation continues here.” Brand and URL.
+Voiceover: “The comments are off? Bring the link to imustcomment dot space. Add your take and share the discussion.”
+
+STATIC POST 1 — THE HOOK
+Headline: “Comments are off. Yours don’t have to be.”
+Supporting line: “Copy the video link. Start the conversation.”
+Footer: “imustcomment.space”
+Visual: disabled-comment tile transitioning into a blue open-discussion bubble.
+Caption: “Ever watched a video and immediately needed to know what everyone else thought? Bring the public TikTok or Instagram link to imustcomment.space. Read the conversation or be the first to add your take.”
+
+STATIC POST 2 — THE FUNNY-VIDEO ANGLE
+Headline: “The video was funny. I came for the comments.”
+Supporting line: “When the comments are off, bring the conversation here.”
+Footer: “imustcomment.space”
+Visual: playful oversized speech bubbles; no invented engagement counts or testimonials.
+Caption: “Some videos deserve a whole conversation 😂 Comments off on the original? Copy the link, paste it at imustcomment.space and say what you were about to type. Share your discussion so your friends can join.”
+
+STATIC POST 3 — FIRST REPLY
+Headline: “Someone had to start the conversation.”
+Supporting line: “Make it you.”
+CTA: “Paste a video link at imustcomment.space”
+Visual: an empty discussion becoming one comment, then a share action.
+Caption: “No replies yet? Add your take. Share the discussion link with someone who needs to see the video, then check back for new replies. Every conversation starts somewhere.”
+
+FOUR-SLIDE EXPLAINER CAROUSEL
+1: “Comments off? There’s somewhere else to talk.”
+2: “Copy the public TikTok or Instagram video link.”
+3: “Paste it at imustcomment.space. Open the discussion.”
+4: “Add your take. Share the discussion. Check back for replies.”
+Caption: “Save this for the next ‘comments are off’ moment. imustcomment.space.”
+The carousel is an explanation, not a screenshot of features that have not been verified live.
+
+DISCOVERY FOLLOW-UP
+Headline: “What’s everyone talking about?”
+Supporting line: “Explore videos and public conversations on imustcomment.”
+CTA destination: https://www.imustcomment.space/feed
+Caption: “Come for the videos. Stay for the takes. Browse the discussions people are starting on imustcomment.”
+Use this once the feed contains enough real, relevant discussions to support the entertainment promise. Do not market an exclusively funny-video feed before one exists.
+
+SEVEN-DAY ORGANIC TEST
+Day 1: Primary 20-second ad on Reels and TikTok. Pin the how-to comment.
+Day 2: Hook graphic on Instagram and Facebook; adapt to WhatsApp Status with a clickable text link.
+Day 3: Four-slide explanation carousel.
+Day 4: Short funny-video version of the ad.
+Day 5: Feature a real public discussion with a clear link. Use permission-cleared media for promotional reuse.
+Day 6: “Someone had to start the conversation” post.
+Day 7: Discovery post if the actual feed supports it; otherwise repeat the best-performing hook with a different original demo clip.
+Publish relative to readiness, not on fixed calendar dates. No posts or ads have been scheduled.
+
+STORY / WHATSAPP STATUS COPY
+Frame 1: “You watched the video. You opened the comments…”
+Frame 2: “Comments are off. 😭”
+Frame 3: “Copy the link → imustcomment.space → add your take.”
+Add the actual website link where the platform supports it.
+
+PINNED HOW-TO COMMENT
+“Public TikTok or Instagram video → copy link → paste at imustcomment.space → Open discussion → add your take. Share the discussion link so others can join.”
+
+TESTING AND MEASUREMENT
+First compare hook A (disabled comments) against hook B (funny video/comment curiosity), using the same CTA and equivalent production quality.
+Measure video retention, website visits, successful discussion openings, first comments and shared discussion links where measurement exists.
+The main activation measure is a successful discussion opening followed by a comment; a returning reader or a second participant is a useful follow-up signal.
+Website visit totals and likes alone do not establish that the campaign is creating conversations.
+These are proposed measures, not claims that analytics instrumentation already exists. Paid testing and spend need a separate budget decision.
+
+PRODUCTION HANDOFF
+Concept board is for visual-direction selection, not finished export.
+After a direction is chosen: produce the main 4:5 flyer; 9:16 Story/Status version; the four-slide carousel; and the 9:16 demo ad using actual product recordings.
+Keep the brand as “imustcomment” with no spaces, and display “imustcomment.space” prominently.
+No fake guarantees of replies within hours, no implication that imustcomment changes source-platform settings, and no assumption about why an individual creator disabled comments.
+
+READINESS
+Local source confirms link submission, independent discussion pages, a comment form and public feed.
+The live homepage was inaccessible to the web-reading tool during this session. That does not establish an outage.
+Before recording/publishing the final ad, run the demonstrated public-link and comment flow on the deployed product and check the chosen source video actually embeds.
+No application code was changed, no campaign was published and no advertising spend was committed.
+
+WORKFLOW AND REFERENCES
+Lovart-inspired progression: brief → visual directions → choose direction → finished campaign assets. Artwork generated with the built-in imagegen tool; Lovart is not connected.
+Lovart’s brand-design workflow includes visual mood-board exploration:
+https://www.lovart.ai/blog/01-pillar-ai-brand-design-playbook
+TikTok’s official creative guidance supports an early hook, clear product demonstration and a direct closing CTA:
+https://ads.tiktok.com/business/en/blog/creative-best-practices-top-performing-ads?redirected=1

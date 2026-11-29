@@ -1,0 +1,72 @@
+IMUSTCOMMENT — COMPETITOR RESEARCH
+Reviewed 29 November 2026
+Question: do services already exist for discussing videos when their original comments are disabled?
+
+FINDING
+Yes. Comment-On is a close direct competitor, including the same paste-link workflow and TikTok/Instagram support. Kament and Open Comments offer related independent-comment products through extensions.
+This establishes prior products in the category. It does not establish strong demand, revenue, profitability or a dominant market leader.
+
+1. COMMENT-ON — CLOSEST MATCH
+Website: https://comment-on.com/
+Official about page: https://comment-on.com/about
+The homepage invites users to paste an external link and open a shared discussion. It explicitly lists TikTok, Instagram and YouTube, says alternate link forms resolve to one conversation, and supports replies and voting even where the source comments are closed. The About page also lists Spotify.
+Its homepage asks people to create an account or sign in. Its About page describes one-click guest participation with optional passkeys. These claims are not fully consistent, and actual sign-up/posting was not tested.
+Implication: neither “paste a video link” nor “independent comments on TikTok/Instagram” is a defensible novelty claim. Even low-friction guest access should not be claimed as exclusive.
+Sources: homepage and About page above. Read as product claims, not independently tested end-to-end features.
+
+2. KAMENT — SAME PAIN, YOUTUBE-FOCUSED EXTENSION
+Website: https://kament.io/
+Chrome listing: https://chromewebstore.google.com/detail/kamentio-enable-youtube-c/fneflenpfeggcgibpkbbmlakajbiajij
+Kament describes an extension that detects disabled YouTube comments and inserts an independent comment area. It says users read and post Kament comments after Google sign-in.
+Its messaging emphasises free speech. The public Chrome listing returned in this review showed a rounded 1,000-user count, 36 ratings and a February 2023 update date. That search copy was cached; it is not a current monthly-active-user measurement.
+Implication: the “comments off” problem has existing competitors. imustcomment can use a different entertainment-led voice and a mobile web journey; that is positioning to test, not proof of exclusivity.
+Sources: official website and store listing above.
+
+3. OPEN COMMENTS — BROADER COMMENT-ANYWHERE EXTENSION
+Website: https://open-comments.com/
+Chrome listing: https://chromewebstore.google.com/detail/open-comments/ighhllohienmohfiameppfpmpkfcibhc
+The official site offers independent discussions on YouTube, articles, Amazon and other web pages. Its published onboarding is install extension → browse → discuss. It lists Chrome, Edge and Firefox and says an account is required to post; Google is not required.
+Its public Chrome listing returned in this review showed 13 users and 4 ratings, with a September 2026 update date. These are listing snapshots from cached search results, not a complete audience count.
+Implication: broad “comment anywhere” positioning is occupied. Keep the imustcomment campaign focused on a recognisable video-viewing moment and a specific community.
+Sources: official website and store listing above.
+
+4. TIK.WATCH — ADJACENT VIEWER, DIFFERENT JOB
+Official guide: https://tik.watch/en/blog/how-to-read-tiktok-comments-without-app
+It describes a browser-based viewer for existing public TikTok comments. The guide states that disabled comments expose none and the viewer cannot post new comments.
+Implication: explain that imustcomment hosts a NEW discussion. Do not describe it as recovering hidden/deleted/disabled source comments.
+Source: the provider’s guide above.
+
+WHERE IMUSTCOMMENT CAN COMPETE — INFERENCE
+The strongest campaign angle is a recognisable Nigerian entertainment habit: heading to the comments because the video was funny, then finding them switched off.
+Start with a tight community and a small, genuinely entertaining collection of discussions.
+Use the low-friction mobile journey and no-account experience as useful benefits, while recognising that competitors also describe web and guest flows.
+Make the discussion link easy to pass around on WhatsApp so one interested viewer can bring friends into the same thread.
+Humour, cultural relevance, working playback and a lively community can support differentiation. None has been validated as an advantage yet.
+
+CAMPAIGN IMPLICATION
+Keep “COMMENTS OFF?” as the short recognition hook.
+Use “imustcomment.space” as the destination.
+Demonstrate copy video link → visit site → paste → Open discussion → read/add a comment.
+Use the approved fictional woman image as illustrative campaign artwork.
+Avoid “first”, “only”, “no one else does this” or guaranteed-comments-within-hours claims.
+Keep the message entertaining and inviting rather than implying a creator is hiding wrongdoing.
+
+VALIDATION PRIORITIES
+1. Observe 10 Nigerian TikTok/Instagram viewers doing the mobile copy/paste workflow.
+2. Record whether they reach the discussion unaided, and what makes them abandon it.
+3. Invite genuine responses on a small number of relevant public videos; distinguish team posts.
+4. Observe whether a second person joins and whether readers return.
+5. Compare the humour-led ad against the general disabled-comments hook.
+These are proposed follow-up tests, not completed interviews or measured results.
+
+LIMITS
+This is a targeted competitor scan, not exhaustive market sizing.
+No competitor posting, account creation, revenue verification or active-user audit was performed.
+Public website features are attributed to the vendors’ pages. Some search/store pages were cached.
+Comment-On sign-up pages and the imustcomment homepage were inaccessible to the web-reading tool.
+The imustcomment homepage was separately opened successfully in a mobile browser during the campaign work.
+No paid advertising or campaign publication occurred.
+
+CONCLUSION
+The core idea already exists, including a very close TikTok/Instagram paste-link implementation.
+The next question is whether imustcomment can build a more compelling Nigerian entertainment community and retain real participants.

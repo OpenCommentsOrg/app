@@ -1,0 +1,35 @@
+{
+  "status": "current_flyer_complete_remaining_campaign_pending",
+  "completed": [
+    "Accepted creative brief",
+    "25-second storyboard and two short scripts",
+    "Three flyer copy briefs",
+    "Four-slide carousel copy",
+    "Three Story/Status copy frames",
+    "Platform captions and 14-day calendar",
+    "Manual measurement templates",
+    "Live mobile homepage check",
+    "Three original dense blue flyer drafts generated, now superseded by user feedback",
+    "17 draft static exports at agreed dimensions",
+    "Authored three review animatics; main lint has no errors; runtime check completed with review-stage warnings",
+    "Image-led girl flyer edited with full phone-screen instructions",
+    "1080x1350 social PNG exported; native master and prompt saved",
+    "Primary-source competitor scan including direct competitor Comment-On",
+    "Current flyer edited with TikTok/Instagram logos, full URL and actual homepage screenshot reference"
+  ],
+  "pending": [
+    "Adapt remaining campaign assets to the latest girl/phone layout",
+    "Original comedy clip: Higgsfield authentication unavailable",
+    "Campaign-controlled source post and real share URL",
+    "Live create/comment/share verification",
+    "Actual mobile screen recordings",
+    "Nigerian English narration",
+    "Final video renders"
+  ],
+  "published": false,
+  "scheduled": false,
+  "adSpend": 0,
+  "visual_direction": "User-selected girl photograph; blue Arvello-style image-led flyer; TikTok and Instagram logos; live imustcomment homepage screenshot referenced on the phone; full https://imustcomment.space/ URL",
+  "current_flyer": "exports/flyer-girl-platform-screen-1080x1350.png",
+  "research": "competitor-research.txt"
+}

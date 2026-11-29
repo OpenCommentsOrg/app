@@ -6,6 +6,8 @@ import type { Comment, CommentPage } from "@/lib/comments/types";
 import { unicodeLength } from "@/lib/comments/validation";
 import type { SourcePlatform } from "@/lib/sources/types";
 import { ReportDialog } from "./report-dialog";
+import { ShareDiscussion } from "@/components/share-discussion";
+import { commentExcerpt } from "@/lib/comments/excerpt";
 
 type ApiError = { error?: { message?: string } };
 
@@ -42,7 +44,7 @@ function relativeTime(value: string): string {
   return `${Math.floor(seconds / 86400)} days ago`;
 }
 
-function CommentRow({ comment }: { comment: Comment }) {
+function CommentRow({ comment, onReply, pending }: { comment: Comment; onReply: (comment: Comment) => void; pending: boolean }) {
   const content = parseCommentContent(comment.body);
 
   return (
@@ -51,13 +53,24 @@ function CommentRow({ comment }: { comment: Comment }) {
         <strong>{comment.name ?? "Anonymous"}</strong>
         <time dateTime={comment.createdAt}>{relativeTime(comment.createdAt)}</time>
       </header>
+      {comment.parentCommentId ? (
+        <div className="reply-context">
+          {comment.parentComment ? <>
+            <span>Replying to {comment.parentComment.name ?? "Anonymous"}</span>
+            <blockquote>{comment.parentComment.excerpt}</blockquote>
+          </> : <span>Original comment unavailable</span>}
+        </div>
+      ) : null}
       {content.text ? <p className={content.stickerOnly ? "comment-sticker" : undefined}>{content.text}</p> : null}
       {content.gifUrl ? (
         // GIF URLs are restricted to direct GIPHY and Tenor HTTPS media URLs.
         // eslint-disable-next-line @next/next/no-img-element
         <img className="comment-gif" src={content.gifUrl} alt="GIF reaction" loading="lazy" referrerPolicy="no-referrer" />
       ) : null}
-      <ReportDialog commentId={comment.id} />
+      <div className="comment-actions">
+        <button className="text-action" type="button" disabled={pending} onClick={() => onReply(comment)} aria-label={`Reply to ${comment.name ?? "Anonymous"}`}>Reply</button>
+        <ReportDialog commentId={comment.id} />
+      </div>
     </article>
   );
 }
@@ -66,12 +79,14 @@ export function CommentsSection({
   discussionId,
   platform,
   mediaId,
-  initialPage
+  initialPage,
+  canonicalUrl
 }: {
   discussionId: string;
   platform: SourcePlatform;
   mediaId: string;
   initialPage: CommentPage;
+  canonicalUrl: string;
 }) {
   const [comments, setComments] = useState(initialPage.items);
   const [total, setTotal] = useState(initialPage.total);
@@ -81,6 +96,10 @@ export function CommentsSection({
   const [paginationError, setPaginationError] = useState("");
   const [message, setMessage] = useState("");
   const [body, setBody] = useState("");
+  const [replyTo, setReplyTo] = useState<Comment | null>(null);
+  const [posted, setPosted] = useState(false);
+  const composer = useRef<HTMLTextAreaElement>(null);
+  const submitting = useRef(false);
   const name = useSyncExternalStore(subscribeToDisplayName, readDisplayName, () => "");
   const submissionKey = useRef<string | null>(null);
   const paginationSentinel = useRef<HTMLDivElement>(null);
@@ -93,6 +112,24 @@ export function CommentsSection({
     () => typeof IntersectionObserver !== "undefined",
     () => true
   );
+
+  useEffect(() => {
+    function focusComposer() {
+      if (window.location.hash === "#comment-composer") composer.current?.focus();
+    }
+    focusComposer();
+    window.addEventListener("hashchange", focusComposer);
+    return () => window.removeEventListener("hashchange", focusComposer);
+  }, []);
+
+  function selectReply(comment: Comment | null) {
+    if (submitting.current) return;
+    setReplyTo(comment);
+    setMessage("");
+    setPosted(false);
+    submissionKey.current = null;
+    composer.current?.focus();
+  }
 
   function pasteIntoComment(event: ClipboardEvent<HTMLTextAreaElement>) {
     const clipboardHtml = event.clipboardData.getData("text/html");
@@ -131,11 +168,14 @@ export function CommentsSection({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
     if (!submissionBody || submissionLength > 500) {
       setMessage("Keep the comment within 500 characters.");
       return;
     }
+    submitting.current = true;
     setPending(true);
+    setPosted(false);
     setMessage("");
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -144,18 +184,21 @@ export function CommentsSection({
       const response = await fetch(`/api/discussions/${discussionId}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": submissionKey.current },
-        body: JSON.stringify({ name, body: submissionBody, website: String(data.get("website") ?? "") })
+        body: JSON.stringify({ name, body: submissionBody, website: String(data.get("website") ?? ""), parentCommentId: replyTo?.id ?? null })
       });
       const result = await response.json() as { comment?: Comment; created?: boolean } | ApiError;
       if (!response.ok || !("comment" in result) || !result.comment) throw new Error("error" in result ? result.error?.message : undefined);
       setComments((current) => current.some((comment) => comment.id === result.comment!.id) ? current : [result.comment!, ...current]);
-      if (result.created) setTotal((current) => current + 1);
+      if (!comments.some((comment) => comment.id === result.comment!.id)) setTotal((current) => current + 1);
       setBody("");
       submissionKey.current = null;
-      setMessage("Comment posted.");
+      setMessage(replyTo ? "Reply posted." : "Comment posted.");
+      setReplyTo(null);
+      setPosted(true);
     } catch (cause) {
       setMessage(cause instanceof Error && cause.message ? cause.message : "Something went wrong. Your text is still here. Try again.");
     } finally {
+      submitting.current = false;
       setPending(false);
     }
   }
@@ -195,13 +238,59 @@ export function CommentsSection({
     <section className="comments-section" aria-labelledby="conversation-title">
       <p className="eyebrow">The conversation</p>
       <div className="conversation-heading">
-        <h1 className="conversation-title" id="conversation-title">Say what’s missing.</h1>
-        <p>{total} {total === 1 ? "comment" : "comments"} · newest first</p>
+        <h1 className="conversation-title" id="conversation-title">What’s your take?</h1>
+        <div className="conversation-tools">
+          <p>{total} {total === 1 ? "comment" : "comments"} · newest first</p>
+          <ShareDiscussion url={canonicalUrl} />
+        </div>
       </div>
+
+      <form className="comment-form" onSubmit={submit} noValidate>
+        {replyTo ? <div className="reply-composer-context" role="status">
+          <div><strong>Replying to {replyTo.name ?? "Anonymous"}</strong><blockquote>{commentExcerpt(replyTo.body)}</blockquote></div>
+          <button className="text-action" type="button" disabled={pending} onClick={() => selectReply(null)}>Cancel reply</button>
+        </div> : null}
+        <label className="comment-body">
+          <span className="comment-field-label">{replyTo ? "Your reply" : "Add your thought"}<small>No account needed</small></span>
+          <textarea
+            ref={composer}
+            id="comment-composer"
+            aria-describedby={replyTo ? "reply-guidance" : undefined}
+            name="body"
+            value={body}
+            onChange={(event) => { setBody(event.target.value); submissionKey.current = null; }}
+            onPaste={pasteIntoComment}
+            rows={4}
+            placeholder="Type or paste text, emoji, stickers, or a direct GIPHY/Tenor GIF link…"
+            required
+            disabled={pending}
+          />
+        </label>
+        {replyTo ? <p className="sr-only" id="reply-guidance">Replying to {replyTo.name ?? "Anonymous"}. Cancel reply to post a new comment instead.</p> : null}
+        <label className="comment-name">
+          <span className="comment-field-label">Display name <small>Optional · saved on this device</small></span>
+          <input
+            name="name"
+            value={name}
+            onChange={(event) => updateName(event.target.value)}
+            maxLength={50}
+            autoComplete="nickname"
+            placeholder="Anonymous"
+            disabled={pending}
+          />
+        </label>
+        <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+        <div className="comment-form-footer">
+          <span className="comment-count" data-over-limit={submissionLength > 500}>{submissionLength}/500</span>
+          <button className="primary-action" type="submit" disabled={pending || !canSubmit}>{pending ? "Posting…" : replyTo ? "Post reply" : "Post comment"}</button>
+        </div>
+        <p className={posted ? "form-success" : "form-error"} aria-live="polite">{message}</p>
+      </form>
+      {posted ? <div className="post-invitation"><ShareDiscussion url={canonicalUrl} label="Invite someone to respond" /></div> : null}
 
       <div className="comments-stream">
         <div className="comment-list" aria-label="Comments">
-          {comments.length ? comments.map((comment) => <CommentRow key={comment.id} comment={comment} />) : (
+          {comments.length ? comments.map((comment) => <CommentRow key={comment.id} comment={comment} onReply={selectReply} pending={pending} />) : (
             <div className="comments-empty">
               <h2>Be the first to respond.</h2>
               <p>This public conversation starts with one honest thought.</p>
@@ -222,40 +311,6 @@ export function CommentsSection({
           {!cursor && comments.length ? <p className="comments-end">You’ve reached the beginning of the conversation.</p> : null}
         </div>
       </div>
-
-      <form className="comment-form" onSubmit={submit} noValidate>
-        <label className="comment-body">
-          <span className="comment-field-label">Add your thought</span>
-          <textarea
-            name="body"
-            value={body}
-            onChange={(event) => { setBody(event.target.value); submissionKey.current = null; }}
-            onPaste={pasteIntoComment}
-            rows={4}
-            placeholder="Type or paste text, emoji, stickers, or a direct GIPHY/Tenor GIF link…"
-            required
-            disabled={pending}
-          />
-        </label>
-        <label className="comment-name">
-          <span className="comment-field-label">Display name <small>Optional · saved on this device</small></span>
-          <input
-            name="name"
-            value={name}
-            onChange={(event) => updateName(event.target.value)}
-            maxLength={50}
-            autoComplete="nickname"
-            placeholder="Anonymous"
-            disabled={pending}
-          />
-        </label>
-        <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-        <div className="comment-form-footer">
-          <span className="comment-count" data-over-limit={submissionLength > 500}>{submissionLength}/500</span>
-          <button className="primary-action" type="submit" disabled={pending || !canSubmit}>{pending ? "Posting…" : "Post comment"}</button>
-        </div>
-        <p className={message === "Comment posted." ? "form-success" : "form-error"} aria-live="polite">{message}</p>
-      </form>
     </section>
   );
 }

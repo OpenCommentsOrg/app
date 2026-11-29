@@ -26,6 +26,7 @@ export function normalizeCommentInput(input: { name?: string; body: string; webs
 export const commentRequestSchema = z.object({
   name: z.string().optional(),
   body: z.string(),
+  parentCommentId: z.uuid().nullable().optional(),
   website: z.string().optional()
 }).strict();
 

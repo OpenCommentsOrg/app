@@ -1,0 +1,19 @@
+CURRENT FLYER — 29 November 2026
+
+exports/flyer-girl-platform-screen-1080x1350.png
+Master: exports/flyer-girl-platform-screen-master.png
+Prompt: platform-screenshot-edit-prompt.txt
+Method: built-in imagegen edit; mechanical 1080x1350 export, native master retained.
+
+Latest user requirements implemented:
+- Keep the selected girl and blue Arvello-style composition.
+- Show TikTok and Instagram logos.
+- Display the full URL https://imustcomment.space/ in the footer.
+- Use the real live homepage capture as the phone-screen insert reference.
+Screenshot: live-home-phone-crop.png.
+
+Older instruction-screen and dense-copy versions are superseded drafts.
+
+Remaining wider campaign work: source comedy footage, actual interaction recording,
+Nigerian English narration, final MP4s, and adaptations of remaining assets.
+Higgsfield authentication remains unresolved. No publication, scheduling or spend occurred.

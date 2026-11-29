@@ -1,0 +1,25 @@
+LIVE READINESS CHECK — 29 November 2026
+
+Verified in a 390px-wide browser:
+- https://www.imustcomment.space redirects to https://imustcomment.space.
+- Homepage loads with HTTP 200 and no browser console errors observed.
+- /api/health returns {"status":"ok"}.
+- After hydration, an unsupported example.com link is rejected with:
+  "That link is not a supported TikTok video or Instagram post."
+- The public feed currently shows no conversations to rank.
+
+NOT YET VERIFIED
+- A real TikTok/Instagram share link copied from the campaign-owned original video.
+- Creating/opening its live discussion, embedding that source, submitting the first comment,
+  reopening the same discussion and sharing its URL.
+
+REASON
+The original source video is not yet available. Higgsfield's connection check failed and requested login.
+No campaign-owned social account or published source URL has been supplied.
+The browser checks above did not publish a discussion, comment or social post.
+
+LAUNCH GATE
+Test the actual mobile share links before recording the final demo.
+The local configuration disables public writes and production short links by default;
+these defaults do not establish the deployed values, which must be verified through the real flow.
+Do not advertise a complete mobile workflow until this check passes.

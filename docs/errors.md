@@ -18,6 +18,10 @@ Use an optional name of at most 50 Unicode code points and a comment of at most 
 
 Choose a supported report reason and keep optional detail to at most 500 Unicode code points.
 
+## reply-unavailable
+
+The selected parent comment is hidden, missing, or belongs to another discussion. Cancel the reply to post the preserved draft as a new comment.
+
 ## invalid-url
 
 Use a complete HTTPS URL without embedded credentials or a custom port.

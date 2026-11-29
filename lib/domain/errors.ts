@@ -2,6 +2,7 @@ export type ErrorCode =
   | "INVALID_JSON"
   | "INVALID_CURSOR"
   | "INVALID_COMMENT"
+  | "REPLY_UNAVAILABLE"
   | "INVALID_REPORT"
   | "INVALID_URL"
   | "UNSUPPORTED_URL"
@@ -29,6 +30,11 @@ const messages: Record<ErrorCode, { message: string; cause: string; fix: string 
     message: "Check your comment and try again.",
     cause: "The name or comment body does not meet the posting rules.",
     fix: "Use an optional name up to 50 characters and a comment up to 500 characters."
+  },
+  REPLY_UNAVAILABLE: {
+    message: "That comment is no longer available to reply to. Your text is still here.",
+    cause: "The selected comment is unavailable or belongs to another discussion.",
+    fix: "Cancel the reply to post your thought as a new comment."
   },
   INVALID_REPORT: {
     message: "Choose a report reason and try again.",

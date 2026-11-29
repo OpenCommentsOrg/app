@@ -31,7 +31,7 @@ export async function POST(request: NextRequest, { params }: Context) {
     if (!parsed.success) throw new DomainError("INVALID_COMMENT", 400);
     const normalized = normalizeCommentInput(parsed.data);
     if (!normalized) throw new DomainError("INVALID_COMMENT", 400);
-    const result = await createComment({ discussionId, submissionId, ...normalized, identity: getAbuseIdentity(request, discussionId) });
+    const result = await createComment({ discussionId, submissionId, ...normalized, parentCommentId: parsed.data.parentCommentId ?? null, identity: getAbuseIdentity(request, discussionId) });
     return NextResponse.json({ comment: result.comment, created: result.created }, {
       status: result.created ? 201 : 200,
       headers: { "x-request-id": requestId }

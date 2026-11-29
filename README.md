@@ -46,6 +46,14 @@ npm test
 npm run build
 ```
 
+## Conversation update deployment
+
+Apply `supabase/migrations/202611290001_comment_replies.sql` to Supabase **before** deploying the updated app. For an already-linked hosted project, use `npx supabase db push`. The additive migration preserves existing comments and the previous posting RPC signature for rolling deployments.
+
+Comments accept an optional nullable `parentCommentId` UUID. Responses include `parentCommentId` and a `parentComment` preview, or `null` when the original is unavailable. Replies use the same anonymous limits, reporting, 500-character limit, and idempotent retry contract as comments. Changing the parent requires a new submission key. The display name is a label, not a verified identity.
+
+The composer appears before comments, mobile source media expands on demand, and discussion sharing uses native sharing with clipboard and selectable-link fallbacks. See [engagement rollout](docs/engagement.md) for the pilot and measurement query.
+
 ## Current slice
 
 Implemented: editorial homepage, typed server configuration, direct TikTok and Instagram parsing, safe short-link refusal, canonical discussion schema, race-safe create/find, API error envelope, seeded discussion view, and local Supabase setup.

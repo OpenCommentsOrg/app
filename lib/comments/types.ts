@@ -4,6 +4,8 @@ export type Comment = {
   name: string | null;
   body: string;
   createdAt: string;
+  parentCommentId: string | null;
+  parentComment: { id: string; name: string | null; excerpt: string } | null;
 };
 
 export type CommentPage = {

@@ -1,0 +1,31 @@
+Use case: ads-marketing.
+Asset: ONE landscape creative direction board, 3:2 canvas, containing THREE clearly separated large portrait 4:5 advertising concept panels, each with a small label above it. This is a polished first-round visual exploration for imustcomment, not final export.
+Input image role: exact existing imustcomment brand logo reference. Reuse the overlapping navy/white and cobalt chat bubble logo accurately in each concept. Brand wordmark must read "imustcomment" lowercase, with no spaces. Domain must read "imustcomment.space" exactly.
+Brand palette: cobalt blue #2563EB, white #FFFFFF and dark ink #111827. High-quality bold rounded sans typography inspired by Nunito, clean contemporary internet culture, oversize hooks readable on a phone. No purple, gold, headphones or Arvello references. Board background light cool grey with generous gutters.
+Each portrait panel is a different creative route:
+
+LEFT label "A — COMMENTS OFF"
+White editorial poster. Brand logo and lowercase wordmark small at top. Oversize dark headline broken into confident short lines:
+"Comments are off."
+Cobalt second line:
+"Yours don’t have to be."
+Lower hero graphic: a clean generic disabled-comment tile reading "Comments are off" leads via a simple cobalt arrow into an open blue chat bubble with three white dots. This graphic illustrates an independent conversation, no claim of changing original settings. Bottom supporting text exactly "Copy the video link. Start the conversation." Domain "imustcomment.space" in blue footer.
+
+MIDDLE label "B — CAME FOR THE COMMENTS"
+Dark ink poster with large white typography and cobalt speech bubble accents. Top existing brand logo on white backing and wordmark. Headline exactly:
+"The video was funny."
+"I came for the comments."
+Add a single tasteful laughing-with-tears emoji inside a bold cobalt speech bubble. Supporting copy exactly "When the comments are off, bring the conversation here." Domain "imustcomment.space" in white at bottom.
+Playful, culturally sharp and shareable, uncluttered. No fake testimonials or viewer counts.
+
+RIGHT label "C — START THE CONVERSATION"
+Full cobalt poster, white bold type with existing logo atop a small white badge. Headline:
+"Someone had to start the conversation."
+Large second line "Make it you."
+A stylized empty comment bubble and an oversized plus mark, simple white/navy vector-like composition.
+Footer exactly:
+"Paste a video link at"
+"imustcomment.space"
+
+Avoid extra copy, pseudotext, complex phone mockups, real creator photos, platform logos, social metrics, testimonials, attribution to TikTok/Instagram, small illegible text, watermarks, and promises about replies.
+Make three beautiful clearly distinct concepts within the same recognisable brand. All domains and wordmarks correctly spelled. Render the board only.

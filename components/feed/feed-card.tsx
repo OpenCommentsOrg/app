@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { DiscussionFeedItem } from "@/lib/feed/types";
 import { truncateSourceTitle } from "@/lib/sources/title";
 import { FeedMedia } from "./feed-media";
+import { commentExcerpt } from "@/lib/comments/excerpt";
 
 function relativeTime(value: string): string {
   const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
@@ -93,7 +94,7 @@ export function FeedCard({
             {item.latestComment ? (
               <div className="feed-latest-comment">
                 <p>Latest comment</p>
-                <blockquote>“{item.latestComment.body}”</blockquote>
+                <blockquote>“{commentExcerpt(item.latestComment.body)}”</blockquote>
                 <small>{item.latestComment.name ?? "Anonymous"} · {relativeTime(item.latestComment.createdAt)}</small>
               </div>
             ) : (
@@ -102,8 +103,8 @@ export function FeedCard({
                 <blockquote>No comments yet. Start the conversation.</blockquote>
               </div>
             )}
-            <Link className="feed-card-link" href={href}>
-              Watch &amp; join the discussion <span aria-hidden="true">→</span>
+            <Link className="feed-card-link" href={`${href}#comment-composer`}>
+              {item.visibleCommentCount ? "Join the conversation" : "Be the first to comment"} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "historyId": "a912a59b-3734-424f-8e34-c7b51292b621",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "DESIGN.md": {
+      "hash": "9a719ab6ccb22cbc63d0bb2c405594b90b08312ee96e24b2986b382c9a9c2e08",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/9a/9a719ab6ccb22cbc63d0bb2c405594b90b08312ee96e24b2986b382c9a9c2e08"
+    },
+    "check.json": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "29dc77287ef7552052e0720ac93189ebbc520c190a687a9c0339daa9929ef4ae",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/29/29dc77287ef7552052e0720ac93189ebbc520c190a687a9c0339daa9929ef4ae"
+    },
+    "logo.png": {
+      "hash": "03ee94df67e29f61db7b726459ba2337fe412414c6fae04e73bcdd8e55cca51d",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/03/03ee94df67e29f61db7b726459ba2337fe412414c6fae04e73bcdd8e55cca51d"
+    },
+    "meta.json": {
+      "hash": "6102c6c659e2484010ca90986ec51d2529cce4b37913dd19dc88398f99e8174c",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/61/6102c6c659e2484010ca90986ec51d2529cce4b37913dd19dc88398f99e8174c"
+    },
+    "nunito.woff2": {
+      "hash": "20fc9b6fc618e7c3c68d3ac750a2a5dfbceb8521675458d2cea580b5693e4798",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/20/20fc9b6fc618e7c3c68d3ac750a2a5dfbceb8521675458d2cea580b5693e4798"
+    },
+    "package.json": {
+      "hash": "fe049aae3c3eda81f0a01e68aa919f7f3a8bb758bc0349e3753ca92bc0e49314",
+      "content": "/Users/sola/.cache/hyperframes/history/a912a59b-3734-424f-8e34-c7b51292b621/blobs/fe/fe049aae3c3eda81f0a01e68aa919f7f3a8bb758bc0349e3753ca92bc0e49314"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "d93cb5d2-fcbb-4bf6-81cf-9283265f180b"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "d93cb5d2-fcbb-4bf6-81cf-9283265f180b",
+        "scope": "project",
+        "report": "/Users/sola/Desktop/opencomments/output/imustcomment-campaign/video/animatic-main/.hyperframes/artifacts/checks/d93cb5d2-fcbb-4bf6-81cf-9283265f180b.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 5,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795959069141,
+        "contentHash": "3d7c6ca9444a417dddf3ca92126707e90acbb1dca7c9cb2ea46763fcc10f87aa",
+        "revision": null,
+        "inputFingerprint": "4babab576c9a4a7784c82bad5703e2798891de527b79ad8d1cdf71fc948e4bb3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

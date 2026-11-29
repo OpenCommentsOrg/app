@@ -30,7 +30,8 @@ describe("FeedCard", () => {
     expect(html).toContain('loading="eager"');
     expect(html).toContain('href="/d/instagram/AbC_123"');
     expect(html).toContain('<h3 title="The actual source title that continues for far too long in the feed"><a class="feed-card-title-link" href="/d/instagram/AbC_123">');
-    expect(html.match(/href="\/d\/instagram\/AbC_123"/g)).toHaveLength(2);
+    expect(html).toContain('href="/d/instagram/AbC_123#comment-composer"');
+    expect(html).toContain("Join the conversation");
     expect(html).toContain("12 comments");
     expect(html).toContain("The actual source title that...");
     expect(html).not.toContain(">Instagram Reel</h3>");
@@ -74,6 +75,7 @@ describe("FeedCard", () => {
     expect(html).toContain("Discussion saved");
     expect(html).toContain("No comments yet. Start the conversation.");
     expect(html).toContain("0 comments");
+    expect(html).toContain("Be the first to comment");
     expect(html).not.toContain("Latest comment");
   });
 

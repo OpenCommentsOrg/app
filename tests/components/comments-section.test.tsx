@@ -9,6 +9,7 @@ describe("CommentsSection reactions", () => {
         discussionId="10000000-0000-4000-8000-000000000001"
         platform="tiktok"
         mediaId="123"
+        canonicalUrl="https://www.imustcomment.space/d/tiktok/123"
         initialPage={{
           total: 1,
           nextCursor: null,
@@ -17,7 +18,9 @@ describe("CommentsSection reactions", () => {
             discussionId: "10000000-0000-4000-8000-000000000001",
             name: null,
             body: "Perfect 😂\nhttps://media.giphy.com/media/abc/giphy.gif",
-            createdAt: "2026-08-11T12:00:00.000Z"
+            createdAt: "2026-08-11T12:00:00.000Z",
+            parentCommentId: null,
+            parentComment: null
           }]
         }}
       />

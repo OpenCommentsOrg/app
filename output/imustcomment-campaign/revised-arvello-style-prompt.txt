@@ -1,0 +1,54 @@
+Use case: style-transfer / ads-marketing.
+Edit target: Image 1, the current imustcomment flyer.
+Style and composition reference: Image 2, the user's preferred ARVELLO Artist Benefits flyer.
+Brand-logo reference: Image 3, exact existing imustcomment overlapping chat-bubble mark.
+
+The user says the clean rounded white imustcomment poster does NOT match the Arvello style. Rebuild the imustcomment flyer to faithfully adopt the ARVELLO reference's graphic language, layout density and typography. This must look designed by the SAME DESIGNER as Image 2, rather than like Image 1.
+
+Output ONE finished portrait 4:5 flat full-bleed poster, ideally 1080x1350. No comparison board, no presentation background or rounded outer corners.
+
+STYLE INVARIANTS from ARVELLO:
+- Rich full-bleed royal colour background. Replace purple with imustcomment's saturated cobalt blue #2563EB and deeper royal blue shading.
+- Huge HEAVY ULTRA-CONDENSED ITALIC uppercase cream headlines, like the exact Arvello headline. Narrow, fast, assertive, tightly stacked. Absolutely no rounded upright Nunito headline.
+- A dramatic photoreal sculptural object occupying upper right, analogous to Arvello's gold headphones: use a beautifully lit tilted smartphone showing a simple generic "Comments are off" panel, accompanied by a substantial glossy cobalt/cream open speech bubble. Rendered objects have real material and depth, not flat UI icons. Keep the headline readable on the left.
+- Cream text, fine icy blue/cream horizontal rules, compact checklist/instruction rows.
+- The same compact cream bottom footer as Arvello, with a SLANTED deep-blue block on the left, a vertical blue rule and action/domain on the right.
+- Original Arvello visual proportions and tight visual energy. No large empty white gaps or oversized pill buttons.
+- No gold or purple; match Arvello layout and typography while keeping imustcomment blue.
+- Keep the imustcomment logo mark accurate, not a new symbol.
+
+TOP:
+Small existing brand mark alongside bold condensed italic lowercase wordmark "imustcomment". Narrow tracked sublabel below:
+"THE CONVERSATION CONTINUES"
+
+HUGE HEADLINE, cream condensed italic, deliberate line breaks:
+"COMMENTS"
+"ARE OFF."
+"YOURS DON’T"
+"HAVE TO BE."
+The sculptural phone/chat object occupies upper-right beside these lines, without covering letters.
+
+Italic subtitle below:
+"That video deserves a conversation."
+
+Fine rule, then THREE compact instruction rows in strong cream type, numbered:
+"01  Copy the video link"
+"02  Paste at imustcomment.space"
+"03  Read, comment & share"
+Fine rules between rows.
+Small cream line below:
+"Public TikTok & Instagram videos. No account required."
+
+COMPACT CREAM FOOTER:
+Slanted deep-blue left block, cream ultra-condensed italic words:
+"I MUST"
+"COMMENT."
+Small icy blue line: "BRING YOUR TAKE."
+Right of vertical blue separator:
+"imustcomment.space"
+"Copy. Paste. Comment."
+The domain is the primary CTA and must be complete, prominent and spelled EXACTLY imustcomment.space.
+Small bottom line:
+"Start or join an independent discussion."
+
+No Arvello branding, headphone imagery, music service copy, WhatsApp number, gold, purple, financial terms, creator accusations, fake metrics, watermark or other text. No actual TikTok/Instagram logos. Do not claim to unlock the creator's original comment section. Beautiful production-quality advertising flyer.
