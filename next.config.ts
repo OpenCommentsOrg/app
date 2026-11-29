@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   typedRoutes: true,
   turbopack: { root: process.cwd() },
+  experimental: {
+    // Persistent compiler caches can retain build-time environment secrets.
+    turbopackFileSystemCacheForBuild: false
+  },
   async headers() {
     return [
       {

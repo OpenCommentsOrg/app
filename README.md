@@ -29,6 +29,14 @@ Run `npm run dev:doctor` when setup fails. Public writes default to disabled; us
 
 TikTok mobile short links are enabled by default in local development and disabled by default in production. Set `SHORT_LINKS_ENABLED=true` in production only after verifying pinned outbound HTTPS connections in that deployment runtime. Setting it to `false` always fails closed without affecting direct TikTok or Instagram URLs.
 
+## Netlify deployment
+
+`APP_URL` and `PRODUCT_NAME` appear in public page metadata. `netlify.toml` excludes only these two keys from secret scanning; credentials and HMAC secrets remain scanned.
+
+Remove `publicWritesEnabled` and `SUPABASE_DATABASE_PASSWORD` from Netlify's environment variables. The writes switch is `PUBLIC_WRITES_ENABLED`; this app connects through the Supabase API using its URL and keys, without a database password.
+
+Production Turbopack filesystem caching is disabled because its compiler cache can retain build-time environment values. After deploying this configuration, clear Netlify's build cache and retry the deploy once to remove existing `.next/cache/turbopack` files. Later production builds will compile without that persistent cache; development caching remains enabled.
+
 ## Verification
 
 ```bash
