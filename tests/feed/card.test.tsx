@@ -53,6 +53,23 @@ describe("FeedCard", () => {
     expect(html).toContain("02 / 03");
   });
 
+  it("shows a short TikTok caption heading with the full caption in its tooltip", () => {
+    const sourceTitle = "My dates ❤️🤭🎉@BeautybySarah 🇺🇸 @Temitope";
+    const html = renderToStaticMarkup(
+      <FeedCard item={{ ...item, sourcePlatform: "tiktok", mediaKind: "video", sourceTitle }} index={0} total={1} />
+    );
+
+    expect(html).toContain(`<h3 title="${sourceTitle}"><a class="feed-card-title-link" href="/d/tiktok/AbC_123">My dates ❤️🤭🎉@BeautybySarah...</a></h3>`);
+  });
+
+  it("keeps the generic TikTok heading when a caption is unavailable", () => {
+    const html = renderToStaticMarkup(
+      <FeedCard item={{ ...item, sourcePlatform: "tiktok", mediaKind: "video", sourceTitle: null }} index={0} total={1} />
+    );
+
+    expect(html).toContain('>TikTok Video</a></h3>');
+  });
+
   it("renders only one card and one media iframe in the feed viewer", () => {
     const html = renderToStaticMarkup(
       <FeedStream
