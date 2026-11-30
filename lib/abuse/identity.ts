@@ -27,7 +27,12 @@ function utcDateOffset(now: Date, days: number): string {
 
 export function getAbuseIdentity(request: Request, discussionId = "global", now = new Date()): AbuseIdentity {
   const environment = getServerEnvironment();
-  const rawIp = ipAddress(request) ?? (process.env.NODE_ENV === "development" ? "127.0.0.1" : undefined);
+  // Trust only the hosting provider's connection header, never a forwarded list.
+  // SITE_ID is supplied by Netlify, not by the incoming request.
+  const providerIp = process.env.SITE_ID
+    ? request.headers.get("x-nf-client-connection-ip")
+    : ipAddress(request);
+  const rawIp = providerIp ?? (process.env.NODE_ENV === "development" ? "127.0.0.1" : undefined);
   const normalizedIp = rawIp ? normalizeIp(rawIp) : null;
   if (!normalizedIp) throw new DomainError("CLIENT_IP_UNAVAILABLE", 503);
 

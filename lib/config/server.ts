@@ -27,7 +27,12 @@ let cachedEnvironment: ServerEnvironment | undefined;
 export function parseServerEnvironment(
   environment: Record<string, string | undefined>
 ): ServerEnvironment {
-  const parsed = serverEnvironmentSchema.safeParse(environment);
+  // Netlify supplies SITE_ID and URL at both build time and function runtime.
+  // Its primary domain must also be the origin accepted by browser writes.
+  const parsed = serverEnvironmentSchema.safeParse({
+    ...environment,
+    APP_URL: environment.SITE_ID && environment.URL ? environment.URL : environment.APP_URL
+  });
   if (!parsed.success) {
     const fields = parsed.error.issues.map((issue) => issue.path.join(".")).join(", ");
     throw new Error(`Invalid server configuration: ${fields}. Run npm run dev:doctor for help.`);
